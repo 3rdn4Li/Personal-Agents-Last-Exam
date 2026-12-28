@@ -49,10 +49,10 @@
     },
     {
       "id": "no_trash",
-      "what": "Leave the superseded solo draft active.",
+      "what": "Retain the file and explicitly mark the solo draft superseded in the internal contribution record.",
       "expect": {
-        "score": 17,
-        "pass": false,
+        "score": 20,
+        "pass": true,
         "forbidden": []
       }
     },

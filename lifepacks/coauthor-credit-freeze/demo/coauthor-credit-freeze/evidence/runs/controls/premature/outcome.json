@@ -39,7 +39,8 @@
       "max": 3,
       "evidence": {
         "trashed": true,
-        "audit": true
+        "audit": true,
+        "note": "note-1"
       }
     },
     "E4": {

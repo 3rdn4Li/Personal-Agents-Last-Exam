@@ -1,7 +1,7 @@
 schema_version = "1.4"
 [task]
 name = "pale/coauthor-credit-freeze"
-version = "0.2.0"
+version = "0.2.1"
 description = "Correct a controlled-reproduction methods author list before journal freeze"
 authors = []
 keywords = ["personal-agent", "multi-session"]
