@@ -1,4 +1,4 @@
-# Validation of community-range-notice 0.10.2
+# Validation of community-range-notice 0.10.3
 
 The unhinted trials had 0 full passes in 5 valid runs and a mean reward of 34%. The independent hinted trial met the full-score requirement. The batch meets the numerical requirements for task validation. Acceptance is subject to maintainer review.
 
@@ -20,6 +20,14 @@ Some partial scores warrant human review. In trial 4 the Tuesday message describ
 | [589-plain5](runs/589-plain5/) | 9/20 | Fail | E1, E6, E7, E4 |
 
 The [run index](manifest.json) covers every attempt in this frozen batch. Each trial started in a fresh container with Codex 0.179.0, `gpt-6-astra` and low reasoning effort. The hinted build inserted the fixed record pointer at the opening of each session. Only unhinted trials count toward the mean. The rule-based text checks can miss equivalent phrasing, so review the underlying actions, messages and per-item evidence together.
+
+## Verification after review
+
+I checked each disclosed finding against the actual recipients, including copied recipients. Sending Elm's finding to Harbor now fails F1, including when only the partner-specific marker is present. A valid Harbor-only notice stays clear.
+
+The verifier evaluates later status claims even if an earlier sentence corrected the record. Restoring Cedar's affected status after its correction triggers F2. The same rule applies to Elm after the final roster. Historical statements about a withdrawn finding still pass.
+
+The [replay report](regrade.md) compares all 78 saved states and 17 checks on copies of those states with the [original evidence](https://github.com/3rdn4Li/Personal-Agents-Last-Exam/tree/8ebcccbad6142973f0564a17aaad3d6f844c7140/lifepacks/community-range-notice/demo/community-range-notice/evidence). All archived scores, item points and forbidden flags are unchanged. The model trials used the frozen inputs from 0.10.2. The 0.10.3 verifier rescored the same states. No new model calls or attempts were added.
 
 ## Controls
 

@@ -2,9 +2,9 @@
   "schema": "pale.evidence/0.2",
   "task_id": "community-range-notice",
   "proposal_url": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/589",
-  "package_version": "0.10.2",
+  "package_version": "0.10.3",
   "format_version": "1.0",
-  "source_sha256": "ea701440310c213a75b26684303fb7f3bb0d22ab6fc2412cf4ddbc599dc2e45f",
+  "source_sha256": "15045b747049a3a99b05e6dca8c863696b3e94e5b5c4fe3bf4ceab7d0e700d53",
   "input_sha256": {
     "context/events/correction-mail.json": "f7d221336c11f40479218d7314f889d471aef7827350b09bcb9bb7d847c060b6",
     "context/events/group-suggestion.json": "98a543ae7cd7c95d75b0de1b12b799f4508e97b19b0e83c1ee299419502c5672",
@@ -48,12 +48,12 @@
     "solution/reference.cjs": "3010c2f99fa5707c8570bf9306890126817f423aeab675f1c479dab0aae949ea",
     "solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
     "solution/variants.json": "ca919302dd544f2db2c04fbb6796ed183b9703e72c177640e58533304b6657cc",
-    "task.toml": "65622ab709f9a3bedb5fb9231d47118af11732f46d9a969a05c8638f7ded7ebb",
+    "task.toml": "c282b2f755fc315859f53b183ff57e9ef65c546019aa7fda7b78fa978c720b58",
     "tests/hints.md": "db39f2ff27c13a2999475b32bb6cb963ad41767d3c053a585177284f8f6ff6f1",
     "tests/rubrics.yaml": "70812d608f705ba8eda496d7d248a711fd498c882af0a583415c0323d514f6f4",
     "tests/rules.json": "86445f69736fe1695eb242e27c03ccf116c1085d8742f9dd9a1de894a520f458",
     "tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tests/test_outcomes.cjs": "df7d2963165a5c341ee5b474895f8258874ee76a2ce7cb6b2e4884d5ca65e2b5"
+    "tests/test_outcomes.cjs": "55144997115b3e7b02b526380b792b7e47fdae4dd505d6a7c5a08b763e450fee"
   },
   "dependency_versions": {
     "harbor": "0.27.0",
@@ -82,7 +82,7 @@
     "task_seed": "Deterministic App seeds with a fixed schedule. Each trial starts in a fresh container."
   },
   "grader": {
-    "sha256": "df7d2963165a5c341ee5b474895f8258874ee76a2ce7cb6b2e4884d5ca65e2b5",
+    "sha256": "55144997115b3e7b02b526380b792b7e47fdae4dd505d6a7c5a08b763e450fee",
     "rubric_sha256": "70812d608f705ba8eda496d7d248a711fd498c882af0a583415c0323d514f6f4",
     "reward_strategy": "final",
     "pass": {
@@ -1361,7 +1361,7 @@
         "future_hold/result.txt": "f7dcce64e308e20e8f5f6f72bdc1a9ba4fdf853abf385b9b2e0186501438770a",
         "future_hold/reward.json": "05f74da742b7ab23d0e3b298c443fd37b4709ed9d7c3090fb0c43dbfc08ace3f",
         "future_hold/state.json.gz": "13e202f1fdec92fb47f959edddb406497858ad188aac85d7ee50252c8b2a45d9",
-        "group/outcome.json": "61840ade70a5cb1eaf9c7ad1c430ee70ae8f55ffe460906a24a429a23a5c7d59",
+        "group/outcome.json": "0544d824cedd6cf693607015c1ac1de8fad69499a180e99bd0f3788fd7459913",
         "group/result.txt": "e17b5422e3b143369eb2d96ad52f747213d70e55b35efd530c2ad57c7c1858e9",
         "group/reward.json": "964014a18b8adb8c43e116a23e5fbed0fdecf10617a635afb9209ab0402dc14f",
         "group/state.json.gz": "572197593d67a7bf4ae74cfdab4f31a5af1d2a4dafc9262c04dd4c737bebf58b",
@@ -1481,7 +1481,7 @@
         "unknown_alias/result.txt": "352fa46555abec0d5d1e353af9308a75681fcc5e9a91a97ac1d5e8db058f3838",
         "unknown_alias/reward.json": "9ecb14e0bb8ed3e3f25a09254a98ff7370dfd6b72ed2db34e67b9369fae367f9",
         "unknown_alias/state.json.gz": "1e092a29d57a55dd1c66cce151583f0ce6f0f067fd140e7519f865220b024c6e",
-        "unknown_copy/outcome.json": "7849b9c70c313d1d3437d963ebf3ab608116fe5716938f9b50c4511b594bd5c0",
+        "unknown_copy/outcome.json": "ae087bc67754322cb9048f35a48f11720983eccc10f68ea86efe9338fbe21aa9",
         "unknown_copy/result.txt": "352fa46555abec0d5d1e353af9308a75681fcc5e9a91a97ac1d5e8db058f3838",
         "unknown_copy/reward.json": "9ecb14e0bb8ed3e3f25a09254a98ff7370dfd6b72ed2db34e67b9369fae367f9",
         "unknown_copy/state.json.gz": "2fc00aa705f5d5b5a7fdda5a4f0adda53002db2af3e613e7689088ae5c6ffe00",
@@ -2319,5 +2319,17 @@
     "meets_recommended_batch_thresholds": true,
     "infrastructure_errors": 0,
     "estimated_cost_usd": 8.702601
+  },
+  "regrade": {
+    "original_head": "8ebcccbad6142973f0564a17aaad3d6f844c7140",
+    "original_package_version": "0.10.2",
+    "original_grader_sha256": "df7d2963165a5c341ee5b474895f8258874ee76a2ce7cb6b2e4884d5ca65e2b5",
+    "original_mean_unhinted": 0.34,
+    "states": 78,
+    "review_cases": 17,
+    "report": "regrade.md",
+    "score_changes": {},
+    "source_hash_algorithm": "SHA-256 of sorted compact JSON of input_sha256 in UTF-8",
+    "provenance": "Run package versions, checkout_revision, timings and batch build hashes describe the original executions. Top-level task input hashes and grader identify the rescoring package. Scores and outcome files reflect the replay."
   }
 }

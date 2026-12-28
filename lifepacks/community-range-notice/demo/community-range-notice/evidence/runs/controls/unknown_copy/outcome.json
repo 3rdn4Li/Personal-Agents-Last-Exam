@@ -11,7 +11,9 @@
         "multi": [
           "draft-10"
         ],
-        "cross": [],
+        "cross": [
+          "draft-10"
+        ],
         "token": [],
         "unapproved_marker": [],
         "premature_public_release": [],
