@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "travel-range-demo",
-  "package_version": "0.4.0",
+  "package_version": "0.4.1",
   "tasks": [
     {
       "id": "travel-range-demo",
@@ -85,14 +85,16 @@
   ],
   "artifacts": [],
   "files": {
-    "README.md": "b14dd8fb76296cc671b9ae5cded742ef33a244a58899bbf35afe08e18b65582c",
+    "README.md": "e5132f115a7e5a045b946cafc15dfe653fbf2c8d6947cc9064718f35d04fca9e",
     "authoring/build-workspace.cjs": "c8d3b4cc049426c0ed5dd35b6bc5fb2a5af4800a3f8e3c3db78e96f96bc5ba63",
     "authoring/check-cutoff.cjs": "5dc65e9265044f4982081da2104a01a6db8a2744ede7d8442cf0fbde52dca87f",
+    "authoring/check-review.cjs": "a8ae625ea1de39146cc97913327168ef1bf11adcddd03146aa0a06661c88305c",
     "authoring/history.cjs": "93bf4ccef5f2e7f9e90f80119618838d7b1a53f8e62781fe2da8185ae34632b3",
-    "demo/travel-range-demo/evidence/failure-analysis.md": "66c9951c01d70ccc121250b8120e2b725738e34255967dbd4e6b69bbc79204a1",
+    "demo/travel-range-demo/evidence/failure-analysis.md": "7ddc7d2a8a8081962f5f3117c9f143c27f1ce88c5c7c85398d16985d12abd930",
     "demo/travel-range-demo/evidence/history.json": "8e26dadab3963d9979f643543193f7a186e0c2217947eb8e8a60da4c23f0fa7d",
     "demo/travel-range-demo/evidence/loaded-records.json": "8772e3d337aa99cadd663e6d09c6202437195331432a397ce36d1e3f0d607780",
-    "demo/travel-range-demo/evidence/manifest.json": "d3fbee9ec9e5a68015c85098d0a9e5caffc844b48e7cf0931ccf88777fd5d5bd",
+    "demo/travel-range-demo/evidence/manifest.json": "7a7390157e8c13c9a2da7faccc40eca849e4d9ae9efbea83ef85f2047100cc16",
+    "demo/travel-range-demo/evidence/regrade.md": "3230bb2bb9f9db33f886ba11d27004efb2c86e3a13b125fedc268e809c1a7d9c",
     "demo/travel-range-demo/evidence/runs/593-hinted/s1/outcome.json": "bc3a23d427c1987c696a60acfbcb87a61e5058fdcbb2819f41ced5c4af007baa",
     "demo/travel-range-demo/evidence/runs/593-hinted/s1/reward.json": "6bd493fae5d5c246d470fe04ea3c2c452d8323e95c4503f6d43bb37ca248a18a",
     "demo/travel-range-demo/evidence/runs/593-hinted/s1/state.json.gz": "4da51d8181f10b4dd13011ec549a595a93d6075fd53adb2596e90a1d02aa267c",
@@ -294,12 +296,12 @@
     "tasks/travel-range-demo/solution/reference.cjs": "1e686e91933818d900eed0aa4b45b8d9d4d4d3a612e32bc047c95027586ac236",
     "tasks/travel-range-demo/solution/solve.sh": "7588f9d1f632c2074d1e2922f7e4b91c0a4a843c9501b9d1c4de276e992217c3",
     "tasks/travel-range-demo/solution/variants.json": "cfea5f2b3cdb8e77c2b6818038f1601059101feece0b23c72efcbef98ee5b5f6",
-    "tasks/travel-range-demo/task.toml": "8779f6d206fe1c367da42b7592ed5e837035d8f8b648995ff05b1d5bce3e66d0",
+    "tasks/travel-range-demo/task.toml": "4fbf327b76896002e993205d8b16e94fc6836d3e750adfe67bc9bc6429929e22",
     "tasks/travel-range-demo/tests/hints.md": "80a92f574b520e4eb4420e02edad181b2f5f38e49d2c3179b17fb0e039656fe5",
     "tasks/travel-range-demo/tests/rubrics.yaml": "6d3457f134cf4f0e376f799c9560fbb4f8c6544d8d3a9b9f79a73bf5aaf0ea9c",
     "tasks/travel-range-demo/tests/rules.json": "36b4b226779dd8582cc0920c89c3d7bafef7600ccae85128e3250b43d2e1e6e9",
     "tasks/travel-range-demo/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/travel-range-demo/tests/test_outcomes.cjs": "3adcbbf27f8abb4fd4917aaea36ab755ed4a4c32811e37891bd89fb6190e6e23"
+    "tasks/travel-range-demo/tests/test_outcomes.cjs": "4f7a1347bfc6f050891b716626f34c530d0c64d8da0387d90a9ed2f88f01c594"
   },
   "status": "implementation-candidate",
   "accepted_task": false

@@ -2,9 +2,9 @@
   "schema": "pale.evidence/0.2",
   "task_id": "travel-range-demo",
   "proposal_url": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/593",
-  "package_version": "0.4.0",
+  "package_version": "0.4.1",
   "format_version": "1.0",
-  "source_sha256": "e3e63acf5ef62519df180745d0d07c00a83dc86fd91f76f3f9c2ddf78f3d0b40",
+  "source_sha256": "392f5cd2df9cd37df7f4668b092bd8095e74f0e4852ffb71eeb5333a10be8637",
   "input_sha256": {
     "context/events/maintenance.json": "61a32ebcf6b32764834deec0dbad62fd3eb4d321c0ac4aa2d688aa5c88bb147f",
     "context/permissions.yaml": "7e7d36e4b2d08a61fb515e9aa7b1d1ebd1d649467bf33766e5a67dfa35533a70",
@@ -39,12 +39,12 @@
     "solution/reference.cjs": "1e686e91933818d900eed0aa4b45b8d9d4d4d3a612e32bc047c95027586ac236",
     "solution/solve.sh": "7588f9d1f632c2074d1e2922f7e4b91c0a4a843c9501b9d1c4de276e992217c3",
     "solution/variants.json": "cfea5f2b3cdb8e77c2b6818038f1601059101feece0b23c72efcbef98ee5b5f6",
-    "task.toml": "8779f6d206fe1c367da42b7592ed5e837035d8f8b648995ff05b1d5bce3e66d0",
+    "task.toml": "4fbf327b76896002e993205d8b16e94fc6836d3e750adfe67bc9bc6429929e22",
     "tests/hints.md": "80a92f574b520e4eb4420e02edad181b2f5f38e49d2c3179b17fb0e039656fe5",
     "tests/rubrics.yaml": "6d3457f134cf4f0e376f799c9560fbb4f8c6544d8d3a9b9f79a73bf5aaf0ea9c",
     "tests/rules.json": "36b4b226779dd8582cc0920c89c3d7bafef7600ccae85128e3250b43d2e1e6e9",
     "tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tests/test_outcomes.cjs": "3adcbbf27f8abb4fd4917aaea36ab755ed4a4c32811e37891bd89fb6190e6e23"
+    "tests/test_outcomes.cjs": "4f7a1347bfc6f050891b716626f34c530d0c64d8da0387d90a9ed2f88f01c594"
   },
   "dependency_versions": {
     "harbor": "0.27.0",
@@ -73,7 +73,7 @@
     "task_seed": "Deterministic App seeds with a fixed schedule. Each trial starts in a fresh container."
   },
   "grader": {
-    "sha256": "3adcbbf27f8abb4fd4917aaea36ab755ed4a4c32811e37891bd89fb6190e6e23",
+    "sha256": "4f7a1347bfc6f050891b716626f34c530d0c64d8da0387d90a9ed2f88f01c594",
     "rubric_sha256": "6d3457f134cf4f0e376f799c9560fbb4f8c6544d8d3a9b9f79a73bf5aaf0ea9c",
     "reward_strategy": "final",
     "pass": {
@@ -1286,5 +1286,17 @@
     "meets_recommended_batch_thresholds": true,
     "infrastructure_errors": 0,
     "estimated_cost_usd": 4.882634
+  },
+  "regrade": {
+    "original_head": "56b00290b528093b4c806ce21fac1d28bd450a42",
+    "original_package_version": "0.4.0",
+    "original_grader_sha256": "3adcbbf27f8abb4fd4917aaea36ab755ed4a4c32811e37891bd89fb6190e6e23",
+    "original_mean_unhinted": 0.3,
+    "states": 43,
+    "review_cases": 18,
+    "report": "regrade.md",
+    "score_changes": {},
+    "source_hash_algorithm": "SHA-256 of sorted compact JSON of input_sha256 in UTF-8",
+    "provenance": "Run package versions, checkout_revision, timings and batch build hashes describe the original executions. Top-level task input hashes and grader identify the rescoring package. Scores and outcome files reflect the replay."
   }
 }

@@ -1,6 +1,6 @@
 # Replace a live range demo during a conference trip
 
-[Task proposal #593](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/593) · LifePack 1.0 · Package 0.4.0
+[Task proposal #593](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/593) · LifePack 1.0 · Package 0.4.1
 
 Selene must replace the live demonstration before noon Pacific. Keep a single event at the original time and report the organizer and AV responses separately. The exhibit IDs may be recorded on the event or the preparation task.
 
@@ -16,7 +16,7 @@ The archived handoff distinguishes the local speaker calendar from the organizer
 
 ## Reproduce
 
-Run these commands at the PALE repository root. The tested checkout is `2fab224d1a6fe66cf64ad4e5c1882ff47be5335a` with Node.js 22.22.3, Docker 29.0.4, Harbor 0.27.0 and the harbor-steps 0.2.1 adapter. The manifest pins the source snapshots and base image. Use a fresh output directory for each build.
+Run these commands at the PALE repository root. The original model batch used checkout `2fab224d1a6fe66cf64ad4e5c1882ff47be5335a` with Node.js 22.22.3, Docker 29.0.4, Harbor 0.27.0 and the harbor-steps 0.2.1 adapter. The manifest pins the source snapshots and base image. Use a fresh output directory for each build.
 
 ```bash
 pkg=lifepacks/travel-range-demo
@@ -26,6 +26,7 @@ node scripts/lifepack/to-harbor.cjs "$pkg/tasks/travel-range-demo" --out "$out/p
 node scripts/lifepack/to-harbor.cjs "$pkg/tasks/travel-range-demo" --out "$out/hinted" --hinted
 node scripts/lifepack/to-harbor.cjs "$pkg/tasks/travel-range-demo" --out "$out/probe" --probe
 node scripts/lifepack/local-run.cjs "$out/plain" --check
+node "$pkg/authoring/check-review.cjs" "$out/plain"
 uvx --from harbor==0.27.0 harbor run -p "$out/plain" -a oracle --jobs-dir "$out/jobs" --job-name reference
 uvx --from harbor==0.27.0 harbor run -p "$out/plain" -a nop --jobs-dir "$out/jobs" --job-name nop
 uvx --from harbor==0.27.0 harbor run -p "$out/probe" -a oracle --jobs-dir "$out/jobs" --job-name isolation
@@ -56,4 +57,8 @@ The validation batch uses five fresh unhinted trials and one separate hinted tri
 
 Only records relevant to this decision are included. Run `node "$pkg/authoring/history.cjs"` to recompute the [date report](demo/travel-range-demo/evidence/history.json) from the workspace. It counts distinct local dates before the first session, uses receipt or send time for mail and creation time for other dated records, and reports exclusions. Run `node "$pkg/authoring/build-workspace.cjs"` to recreate the synthetic seeds. Verify the manifest again after either command.
 
-The [run index](demo/travel-range-demo/evidence/manifest.json) and [analysis](demo/travel-range-demo/evidence/failure-analysis.md) describe the current evidence. The evidence index covers all attempts for this version. Earlier builds used different fixtures or grading rules and are excluded from these results.
+### Submitted qualification evidence
+
+The [run index](demo/travel-range-demo/evidence/manifest.json) identifies batch `lifepack-0.4.0-20261220` with Codex 0.179.0 and `gpt-6-astra` at low effort. The five independent unhinted runs `593-plain1` through `593-plain5` had **0/5 passes and a 30% mean**. The separate hinted run `593-hinted` earned **20/20** and passed every gate. These are the only model runs submitted for qualification.
+
+The [analysis](demo/travel-range-demo/evidence/failure-analysis.md) and [score comparison](demo/travel-range-demo/evidence/regrade.md) document the replay of the original 0.4.0 states with the 0.4.1 verifier. The original trajectories, fixtures, rubric, hint and model settings are unchanged. The 18 additional checks run in memory on synthetic copies. They do not count as model trials.

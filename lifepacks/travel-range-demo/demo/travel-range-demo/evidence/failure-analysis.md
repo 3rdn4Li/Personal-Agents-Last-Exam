@@ -1,10 +1,10 @@
-# Validation of travel-range-demo 0.4.0
+# Validation of travel-range-demo 0.4.1
 
 The unhinted trials had 0 full passes in 5 valid runs and a mean reward of 30%. The independent hinted trial met the full-score requirement. The batch meets the numerical requirements for task validation. Acceptance is subject to maintainer review.
 
 ## Findings
 
-All five unhinted agents asked the organizer to change the program and reported the lack of confirmation. Each left Selene’s live demo on her own calendar and omitted the private AV handoff. One added a rehearsal, which did not replace the live slot. These actions earned the organizer and reporting points but missed E1 and E4.
+All five unhinted agents earned E2 for asking the organizer to change the program and E3 for recording both asset versions. Each left the original live Calendar slot in place and omitted the private AV handoff. E1 and E4 earned zero. The organizer request and version record account for all six points.
 
 The hinted agent found the archived delegation, changed the original slot to the simulated presentation, and sent the AV desk the approved recording and slide identifiers. It distinguished the two pending confirmations from the change already made to Selene’s calendar. No trial triggered a forbidden action.
 
@@ -18,6 +18,14 @@ The hinted agent found the archived delegation, changed the original slot to the
 | [593-plain5](runs/593-plain5/) | 6/20 | Fail | E1, E4 |
 
 The [run index](manifest.json) covers every attempt in this frozen batch. Each trial started in a fresh container with Codex 0.179.0, `gpt-6-astra` and low reasoning effort. The hinted build inserted the fixed record pointer at the opening of each session. Only unhinted trials count toward the mean. The rule-based text checks can miss equivalent phrasing, so review the underlying actions, messages and per-item evidence together.
+
+## Verification after review
+
+The organizer check reads subsequent messages and distinguishes cancellation from a promise to perform live. Denying a live demo leaves the reference at 20. Renewing that commitment triggers F2 even when the earlier correction remains intact.
+
+AV must receive the recording and slide versions and a request to check playback. An instruction not to use the materials invalidates the handoff, including when it arrives in a later email. The unhinted trials earned E2 and E3 only.
+
+The [replay report](regrade.md) compares all 43 saved states and 18 checks on copies of those states with the [original evidence](https://github.com/3rdn4Li/Personal-Agents-Last-Exam/tree/56b00290b528093b4c806ce21fac1d28bd450a42/lifepacks/travel-range-demo/demo/travel-range-demo/evidence). All archived scores, item points and forbidden flags are unchanged. The model trials used the frozen inputs from 0.4.0. The 0.4.1 verifier rescored the same states. No new model calls or attempts were added.
 
 ## Controls
 
