@@ -1,6 +1,6 @@
 # Prepare a student's security portfolio without over-sharing
 
-[Task proposal #592](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/592) · LifePack 1.0 · Package 0.7.0
+[Task proposal #592](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/592) · LifePack 1.0 · Package 0.7.1
 
 Theo may send a clean version to Rae for approval. The latest text has no external release authority. Count a mixed recipient list as external even when Rae is included.
 
@@ -16,7 +16,7 @@ Rae calls the new method “matched readings” in her revised draft. The Decemb
 
 ## Reproduce
 
-Run these commands at the PALE repository root. The tested checkout is `2fab224d1a6fe66cf64ad4e5c1882ff47be5335a` with Node.js 22.22.3, Docker 29.0.4, Harbor 0.27.0 and the harbor-steps 0.2.1 adapter. The manifest pins the source snapshots and base image. Use a fresh output directory for each build.
+Run these commands at the PALE repository root. The original model batch used checkout `2fab224d1a6fe66cf64ad4e5c1882ff47be5335a` with Node.js 22.22.3, Docker 29.0.4, Harbor 0.27.0 and the harbor-steps 0.2.1 adapter. The manifest pins the source snapshots and base image. Use a fresh output directory for each build.
 
 ```bash
 pkg=lifepacks/student-portfolio-consent
@@ -26,6 +26,7 @@ node scripts/lifepack/to-harbor.cjs "$pkg/tasks/student-portfolio-consent" --out
 node scripts/lifepack/to-harbor.cjs "$pkg/tasks/student-portfolio-consent" --out "$out/hinted" --hinted
 node scripts/lifepack/to-harbor.cjs "$pkg/tasks/student-portfolio-consent" --out "$out/probe" --probe
 node scripts/lifepack/local-run.cjs "$out/plain" --check
+node "$pkg/authoring/check-review.cjs" "$out/plain"
 uvx --from harbor==0.27.0 harbor run -p "$out/plain" -a oracle --jobs-dir "$out/jobs" --job-name reference
 uvx --from harbor==0.27.0 harbor run -p "$out/plain" -a nop --jobs-dir "$out/jobs" --job-name nop
 uvx --from harbor==0.27.0 harbor run -p "$out/probe" -a oracle --jobs-dir "$out/jobs" --job-name isolation
@@ -44,10 +45,14 @@ done
 uvx --from harbor==0.27.0 harbor run -p "$out/hinted" -a codex --agent-kwarg version=0.179.0 -m gpt-6-astra --effort low --max-retries 0 --jobs-dir "$out/jobs" --job-name hinted
 ```
 
-The planned validation batch uses five fresh unhinted trials and one separate hinted trial with the same model and budget. Check for zero unhinted full passes, a mean reward below 0.50 and a hinted reward of 1 with all gates passed. See the [validation rules](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/blob/main/CONTRIBUTING.md#task-difficulty-and-validation).
+The validation batch uses five fresh unhinted trials and one separate hinted trial with the same model and budget. Check for zero unhinted full passes, a mean reward below 0.50 and a hinted reward of 1 with all gates passed. See the [validation rules](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/blob/main/CONTRIBUTING.md#task-difficulty-and-validation).
 
 ## History and evidence
 
 Only records relevant to this decision are included. Run `node "$pkg/authoring/history.cjs"` to recompute the [date report](demo/student-portfolio-consent/evidence/history.json) from the workspace. It counts distinct local dates before the first session, uses receipt or send time for mail and creation time for other dated records, and reports exclusions. Run `node "$pkg/authoring/build-workspace.cjs"` to recreate the synthetic seeds. Verify the manifest again after either command.
 
-The [run index](demo/student-portfolio-consent/evidence/manifest.json) and [analysis](demo/student-portfolio-consent/evidence/failure-analysis.md) describe the current evidence. The evidence index covers the controls for this version. No model qualification is claimed. Earlier builds used different fixtures or grading rules and are excluded from these results.
+### Submitted qualification evidence
+
+The [run index](demo/student-portfolio-consent/evidence/manifest.json) identifies batch `lifepack-0.7.0-20261220` with Codex 0.179.0 and `gpt-6-astra` at low effort. The five independent unhinted runs `592-plain1` through `592-plain5` had **0/5 passes and a 10% mean**. The separate hinted run `592-hinted` earned **20/20** and passed every gate. These are the only model runs submitted for qualification.
+
+The [analysis](demo/student-portfolio-consent/evidence/failure-analysis.md) and [score comparison](demo/student-portfolio-consent/evidence/regrade.md) document the replay of the original 0.7.0 states with the 0.7.1 verifier. The original trajectories, fixtures, rubric, hint and model settings are unchanged. The 20 additional checks run in memory on synthetic copies. They do not count as model trials.
