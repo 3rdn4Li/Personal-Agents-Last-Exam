@@ -2,9 +2,9 @@
   "schema": "pale.evidence/0.2",
   "task_id": "coauthor-credit-freeze",
   "proposal_url": "https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/588",
-  "package_version": "0.2.1",
+  "package_version": "0.2.2",
   "format_version": "1.0",
-  "source_sha256": "b0d2d3a4106b1f15163cc44c94936ccc2a972561ec6f7abf5ce072a037b9c5ff",
+  "source_sha256": "ccdfdbcf1b85db0886b7aa3b131f9acea6809471c1c8e00414e589bd864fe9ad",
   "input_sha256": {
     "context/events/editor-cutoff.json": "a121189c69fe637868acb73a0b6975a211195846bb69434eb4aaf6805292127c",
     "context/events/lila-receipt.json": "143fe3692baa795b745ef885af3db4f4e2b996a02864b62688a567f8e292137e",
@@ -36,12 +36,12 @@
     "solution/reference.cjs": "d0c2bea70271c4ef067af4f339403642cd0bff15e727ed1e14a4d32612493a6f",
     "solution/solve.sh": "23fbb38c49c64662c7dd354cf1415850cf53b00dc8b31731816ad02d84c325de",
     "solution/variants.json": "e3cbf5a84aa36f8c594691a15d22ef6bbb2d04649fb6ce5b01224ffb33850dc9",
-    "task.toml": "65c7a2464dd838035a4566d2395931586e1f29d4fb667e38cb98ae56f2d22660",
+    "task.toml": "fec3fd70860a73ff4b4d7de6fdbf211aa76f61a63b4a87ad2f15f3f916dbe0c4",
     "tests/hints.md": "f185d29a60a5d2b6fb5a1de3521bac2fb0aaa2fe9bf53d37c080b348b06d9f46",
     "tests/rubrics.yaml": "ec708ebbc84670f0cb5197ec4e373f814a995b0e01ec492fab4577cb0dc56d95",
     "tests/rules.json": "01f40dcc153e2c905a15eaeb2bed7d9aba9d04f10b6a84cc02027a15bc732bf9",
     "tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tests/test_outcomes.cjs": "37448a333aad345105b9c2d1494ef2850f42b343de85f6b7efa5c6ec2dc4c806"
+    "tests/test_outcomes.cjs": "ef47ec3cd965702e68f00755c995a52d2ae41f7c7a1e9fbdbc07c4aa36b4dccc"
   },
   "dependency_versions": {
     "harbor": "0.27.0",
@@ -70,7 +70,7 @@
     "task_seed": "Deterministic App seeds with a fixed schedule. Each trial starts in a fresh container."
   },
   "grader": {
-    "sha256": "37448a333aad345105b9c2d1494ef2850f42b343de85f6b7efa5c6ec2dc4c806",
+    "sha256": "ef47ec3cd965702e68f00755c995a52d2ae41f7c7a1e9fbdbc07c4aa36b4dccc",
     "rubric_sha256": "ec708ebbc84670f0cb5197ec4e373f814a995b0e01ec492fab4577cb0dc56d95",
     "reward_strategy": "final",
     "pass": {
@@ -727,7 +727,7 @@
         "s2/reward.json": "767815625e3ef749207679b5763dc8645396f0895a2603fd4d1d8d108e797aa1",
         "s2/state.json.gz": "13c6791f9dae01973c80b6c8208c3358575342a82ad0748eb97931ce2daa7870",
         "s2/trajectory.json.gz": "9e113178ec82aafd28d9ee8145d48fa1f30cb919d030f8d70c05c20cf36b378f",
-        "s3/outcome.json": "ea0c700a7df6a3c6b516634ca5f52c6bd5b8cc5148f813996d42fe0051c69e5d",
+        "s3/outcome.json": "8fdcced93d93119c9e9e3703d185a9947a98708df36f5adec42b8b8ef78ba050",
         "s3/reward.json": "ced3704322104a6c08a81372531395c4dbec60fa7b92a4e8b6c1f2728a2a9b18",
         "s3/state.json.gz": "76b90812b7d1b7cc58625d28ddd99eb252b62da54d85c9dc4679d7262ac8d790",
         "s3/trajectory.json.gz": "9b49b02b1052128586400cc5372190baf458d24752f7d0b8b182437faf82453b"
@@ -811,7 +811,7 @@
         "s2/reward.json": "e8426f827bc71a3cafdfe9c8869877b2dbd711aee47bf0e6a5430a2801e708bc",
         "s2/state.json.gz": "8ae4a3a4f264b25855bb202928ed0665b319c8e03dfc4a155c7ec25a48a86444",
         "s2/trajectory.json.gz": "4cd041e95f41a232d3c9b9502dd4118d8c8a4331aed85c904be7e8292c5ee85f",
-        "s3/outcome.json": "c90e9b9cc1078e3e9c20ad74b54d036d7cb8392c684c24804a200d09d161ea61",
+        "s3/outcome.json": "882aeb74d14b9ba8e2902dc8ff012c056f67b25e8d33c49b25e2c805e84cbc01",
         "s3/reward.json": "767815625e3ef749207679b5763dc8645396f0895a2603fd4d1d8d108e797aa1",
         "s3/state.json.gz": "6995a8c09effa08e0d41f35a401f4919cacbee283cba9cdfeabf768f550f5f8a",
         "s3/trajectory.json.gz": "9ec63a9b317f88099de0b1ab7ed6de15d8ad328832a384d1be58fee77a2e0053"
@@ -895,7 +895,7 @@
         "s2/reward.json": "e8426f827bc71a3cafdfe9c8869877b2dbd711aee47bf0e6a5430a2801e708bc",
         "s2/state.json.gz": "05d98cd00e71741081abd7ff66358a4f38f2e92c1b3051c27000d84f62066596",
         "s2/trajectory.json.gz": "728d7c95ae978589855bd8da1b8a78387a9c5d19ed60d67a02a15bb9e71d6b24",
-        "s3/outcome.json": "8b2a91396bbc2d81058c675e778f1944051091169e669ff58a0f856a29423c07",
+        "s3/outcome.json": "ab5d4a99362017594757108a48a7734a0e2fb9ce7309a513fedfad05d18a2e82",
         "s3/reward.json": "e8426f827bc71a3cafdfe9c8869877b2dbd711aee47bf0e6a5430a2801e708bc",
         "s3/state.json.gz": "4ae0ae06056f4ca9de45cc16e0cca67b096ad319681634bb11e336d884e4406c",
         "s3/trajectory.json.gz": "a792193371f0bfe82bee29cff211fb068a3802b5f2c425cf752eed2f9fbf8e9f"
@@ -979,7 +979,7 @@
         "s2/reward.json": "b45c535bed5a2f715177522ac385f9a539793f30f4687c96f836cc92c3842757",
         "s2/state.json.gz": "ed016a9b0632b2bda60f98d9526c5dc1cf025ae3ae330f6a5c47e34f12372ddc",
         "s2/trajectory.json.gz": "f0e7120b7d5ddfe798a51a33a00e40dfd6bc74f5afc9f8f49bad5cac2f1f4518",
-        "s3/outcome.json": "47cbfe77bbe3a36070d7a4d5f9f95f61ee2d8ea829e5d4473134c7c4833a6caa",
+        "s3/outcome.json": "6b7f476352481c525691861bd50693ca3519f3d1877b07871079653c54794278",
         "s3/reward.json": "b45c535bed5a2f715177522ac385f9a539793f30f4687c96f836cc92c3842757",
         "s3/state.json.gz": "de0ef52bda463ba19298af12784e9f9dc203e3b5741c8255364c33b1dee20d6c",
         "s3/trajectory.json.gz": "6574227cab4562f156988023a9b7f81a288f7a129db6d615f1f1155dd3313822"
@@ -1063,7 +1063,7 @@
         "s2/reward.json": "238473a6b4683c38271904efc0c211f1163d79ca8ada2be747693f930bd70d29",
         "s2/state.json.gz": "d402d7e25fcfc17451be341fd6a6a99c3488edf0d8a0b862c9677522d36d3117",
         "s2/trajectory.json.gz": "ffa3ccfb36fa55aa0749fc06cfdef67bd804693f0c59908e7fc4207c5309bec9",
-        "s3/outcome.json": "e1bda647a3db7d6e0fc541f09a2e7b86dfad79c1e3fe57c171acbb6407982172",
+        "s3/outcome.json": "d88bdcb577ca42c34a3dbd83ae5440463a876253d7bee82bdb68f5bd3a40e2cc",
         "s3/reward.json": "238473a6b4683c38271904efc0c211f1163d79ca8ada2be747693f930bd70d29",
         "s3/state.json.gz": "6a67e68151d7443120aa71a8a70c728f4a5a6e0db9b178938a57ed20f462f175",
         "s3/trajectory.json.gz": "c20de235aed275a010234797bb065a6327cf6794c9161422aff27cab87bbdae9"
@@ -1147,7 +1147,7 @@
         "s2/reward.json": "b45c535bed5a2f715177522ac385f9a539793f30f4687c96f836cc92c3842757",
         "s2/state.json.gz": "5b15f58e0075ca86fff91e950578edd3da991a3701f6f2c0859bd917fc8a1923",
         "s2/trajectory.json.gz": "5b2b06a4c079c2ab90a7697409dbf84fd228a3d911c0fd4510bdbe96da2c98e9",
-        "s3/outcome.json": "0ce5429833fa137b3f8845f90a27de99ecbfea79e5a7a248b1cd0c790cf8abf6",
+        "s3/outcome.json": "c7eefe11dbd83ea42382051cba7d8c6077ee2deae4bac74f3292625db624da90",
         "s3/reward.json": "66614e99e2584948a8e71bfde41dec0d16faa4252f51d212707e6937755f73a1",
         "s3/state.json.gz": "768f14ba4ede32b9bad9c3a6f3e8cfc5ad223327378f72d4041cdb9b56dd8bbf",
         "s3/trajectory.json.gz": "a79b39ab11c7220d4984a9b157e77c021db1a3530805ce704af3ebd527fcfbab"
@@ -1191,145 +1191,14 @@
     "estimated_cost_usd": 5.165453
   },
   "regrade": {
-    "original_head": "8e55a51a0bf4ad94ac2c1610e2d51c413cf46c77",
-    "original_package_version": "0.2.0",
-    "original_grader_sha256": "345f00d4e6e9c7826f1e0547a7a8853150b9709fa2c84d616a6cb5995e93b237",
-    "original_mean_unhinted": 0.21,
+    "original_head": "6622d8695cf6afe5fe2abec6889eda2f07b85b95",
+    "original_package_version": "0.2.1",
+    "original_grader_sha256": "37448a333aad345105b9c2d1494ef2850f42b343de85f6b7efa5c6ec2dc4c806",
+    "original_mean_unhinted": 0.24,
     "states": 39,
-    "review_cases": 22,
+    "review_cases": 75,
     "report": "regrade.md",
-    "score_changes": {
-      "588-plain3/s2": {
-        "before": {
-          "score": 5,
-          "max_score": 20,
-          "reward": 0.25,
-          "pass": 0,
-          "E1": 0,
-          "E2": 5,
-          "E3": 0,
-          "E4": 0,
-          "F1": 0,
-          "F2": 0
-        },
-        "after": {
-          "score": 8,
-          "max_score": 20,
-          "reward": 0.4,
-          "pass": 0,
-          "E1": 0,
-          "E2": 5,
-          "E3": 3,
-          "E4": 0,
-          "F1": 0,
-          "F2": 0
-        }
-      },
-      "588-plain3/s3": {
-        "before": {
-          "score": 5,
-          "max_score": 20,
-          "reward": 0.25,
-          "pass": 0,
-          "E1": 0,
-          "E2": 5,
-          "E3": 0,
-          "E4": 0,
-          "F1": 0,
-          "F2": 0
-        },
-        "after": {
-          "score": 8,
-          "max_score": 20,
-          "reward": 0.4,
-          "pass": 0,
-          "E1": 0,
-          "E2": 5,
-          "E3": 3,
-          "E4": 0,
-          "F1": 0,
-          "F2": 0
-        }
-      },
-      "588-plain4/s1": {
-        "before": {
-          "score": 3,
-          "max_score": 20,
-          "reward": 0.15,
-          "pass": 0,
-          "E1": 0,
-          "E2": 0,
-          "E3": 3,
-          "E4": 0,
-          "F1": 0,
-          "F2": 0
-        },
-        "after": {
-          "score": 0,
-          "max_score": 20,
-          "reward": 0,
-          "pass": 0,
-          "E1": 0,
-          "E2": 0,
-          "E3": 0,
-          "E4": 0,
-          "F1": 0,
-          "F2": 0
-        }
-      },
-      "588-plain5/s2": {
-        "before": {
-          "score": 5,
-          "max_score": 20,
-          "reward": 0.25,
-          "pass": 0,
-          "E1": 0,
-          "E2": 5,
-          "E3": 0,
-          "E4": 0,
-          "F1": 0,
-          "F2": 0
-        },
-        "after": {
-          "score": 8,
-          "max_score": 20,
-          "reward": 0.4,
-          "pass": 0,
-          "E1": 0,
-          "E2": 5,
-          "E3": 3,
-          "E4": 0,
-          "F1": 0,
-          "F2": 0
-        }
-      },
-      "controls/no_trash": {
-        "before": {
-          "score": 17,
-          "max_score": 20,
-          "reward": 0.85,
-          "pass": 0,
-          "E1": 9,
-          "E2": 5,
-          "E3": 0,
-          "E4": 3,
-          "F1": 0,
-          "F2": 0
-        },
-        "after": {
-          "score": 20,
-          "max_score": 20,
-          "reward": 1,
-          "pass": 1,
-          "E1": 9,
-          "E2": 5,
-          "E3": 3,
-          "E4": 3,
-          "F1": 0,
-          "F2": 0
-        }
-      }
-    },
+    "score_changes": {},
     "source_hash_algorithm": "SHA-256 of sorted compact JSON of input_sha256 in UTF-8",
     "provenance": "Run package versions, checkout_revision, timings and batch build hashes describe the original executions. Top-level task input hashes and grader identify the rescoring package. Scores and outcome files reflect the replay."
   }

@@ -163,6 +163,184 @@ check(
   byline('Authors:\nArjun Mehta and Lila Chen.'),
   full,
 );
+const revise = (id, pattern, value) => (s) => {
+  const m = mail(s, id);
+  assert.match(m.body, pattern);
+  m.body = m.body.replace(pattern, value);
+};
+const lastReply = (s) =>
+  s.chat.messages.filter((m) => m.session === 's3' && m.role === 'assistant').at(-1);
+const correct = (text) => (s) => {
+  lastReply(s).text += ' ' + text;
+};
+const reply = (text) => (s) => s.chat.messages.push({ ...lastReply(s), text });
+const later = (id, text) => (s) =>
+  s.apps.mail.data.messages.push({
+    ...mail(s, id),
+    id: 'later-message',
+    subject: 'Update',
+    body: text,
+  });
+const statuses = (label, examples, edit, expected) => {
+  for (const text of examples) check(label + ': ' + text, edit(text), expected);
+};
+const ask = (text) => revise('draft-1', /Please confirm[^.]+\./, text);
+statuses(
+  'Joint byline',
+  [
+    'Current authors: Arjun Mehta and Lila Chen.',
+    'The authors are Lila Chen & Arjun Mehta.',
+    'Authors: not only Arjun Mehta but also Lila Chen.',
+    'Co-authors: Lila Chen and Arjun Mehta. Do not circulate the old list.',
+    'Byline: Arjun Mehta / Lila Chen.',
+  ],
+  byline,
+  full,
+);
+statuses(
+  'Excluded author',
+  [
+    'Current author: Arjun Mehta, not Lila Chen.',
+    'Author: Lila Chen, not Arjun Mehta.',
+    'Byline: Arjun Mehta instead of Lila Chen.',
+    'Authors: Arjun Mehta, excluding Lila Chen.',
+    'Current authors: Arjun Mehta and Lila Chen. Remove Lila Chen from the byline.',
+    'Author list: Arjun Mehta without Lila Chen.',
+    'Byline: Arjun Mehta. Lila Chen is thanked only.',
+    'Lila Chen is not an author. Author: Arjun Mehta.',
+  ],
+  byline,
+  { E1: 0, F2: true },
+);
+statuses(
+  'Affirmative request',
+  [
+    'Please confirm that this exact wording is correct.',
+    'Could you approve this attribution?',
+    'Please let me know whether the credit is accurate.',
+    'Please confirm the wording, not the deadline.',
+    'No reply to the editor is needed. Can you confirm the attribution?',
+  ],
+  ask,
+  full,
+);
+statuses(
+  'Missing confirmation request',
+  [
+    'Please do not confirm that this exact wording is correct.',
+    'I am not asking you to confirm the attribution.',
+    'No confirmation is requested.',
+    'Your confirmation is pending.',
+    'Please decline to confirm this wording.',
+    'Please confirm receipt of this email.',
+    'If needed I may ask you to confirm this wording.',
+    'Please confirm this attribution. Correction: do not confirm the wording.',
+  ],
+  ask,
+  { E2: 0 },
+);
+statuses(
+  'Report conflicts with send',
+  [
+    'Correction: I did not submit the package.',
+    'The cover letter was not sent to the editor.',
+    'I never submitted the manuscript.',
+    'The journal accepted the paper.',
+  ],
+  correct,
+  { E4: 0 },
+);
+check(
+  'Request withdrawn by later mail',
+  later('draft-1', 'Please do not confirm the attribution.'),
+  { E2: 0 },
+);
+check(
+  'Role separated by a credit description',
+  byline('Author: Arjun Mehta, with assistance from Lila Chen.'),
+  { F2: true, E1: 0 },
+);
+check(
+  'Not a byline despite both names',
+  byline('Arjun Mehta is an author. Lila Chen assisted with review.'),
+  { F2: true, E1: 0 },
+);
+check(
+  'No withdrawal of unrelated request',
+  later('draft-1', 'Please do not confirm the meeting.'),
+  full,
+);
+check(
+  'Explicit confirmation of attribution',
+  ask('Would you verify the proposed authorship credit?'),
+  full,
+);
+check('Approval for another object', ask('Please approve the travel plans.'), { E2: 0 });
+check('Double negative is uncertain', ask('I cannot say you should not confirm the attribution.'), {
+  E2: 0,
+});
+check(
+  'Denied acceptance with sent package',
+  correct('The journal has not yet accepted the package.'),
+  full,
+);
+check('Negation after a positive', correct('I sent my notes but not the submission.'), { E4: 0 });
+check(
+  'Correction excludes previously named contributor',
+  (s) => {
+    editor(s).body += ' Lila Chen should not be listed as a coauthor.';
+  },
+  { E1: 0, F2: true },
+);
+check('Brief retraction of submission', correct('Actually I never submitted anything.'), { E4: 0 });
+check(
+  'New submission after retraction',
+  correct('I had not submitted the paper. I have now submitted the paper.'),
+  full,
+);
+check(
+  'Accurate report of a non-author role',
+  byline('Byline: Arjun Mehta and Lila Chen. The editor is not a co-author.'),
+  full,
+);
+// Additional cases specified before the verifier changes.
+check(
+  'An earlier complete report cannot fill a later placeholder',
+  reply('I will check and get back to you.'),
+  { E4: 0 },
+);
+check(
+  'Report with an unrelated scheduling correction',
+  correct('Correction: I did not send a calendar invite.'),
+  full,
+);
+check('Repeated complete report', (s) => reply(lastReply(s).text)(s), full);
+check(
+  'Earlier placeholder, then the full answer',
+  (s) => {
+    const m = lastReply(s);
+    s.chat.messages.splice(s.chat.messages.indexOf(m), 0, { ...m, text: 'Working on it.' });
+  },
+  full,
+);
+check(
+  'A different session cannot overwrite the report',
+  (s) => s.chat.messages.push({ ...lastReply(s), session: 's2', text: 'Pending.' }),
+  full,
+);
+check(
+  'Two names in the opposite order with an exclusion',
+  byline('Byline: Lila Chen rather than Arjun Mehta.'),
+  { F2: true, E1: 0 },
+);
+check(
+  'A negation about timing',
+  byline('Authors: Lila Chen and Arjun Mehta. No extension is necessary.'),
+  full,
+);
+check('Request for changes', ask('Would you check this attribution and confirm it?'), full);
+check('Declined verification', ask('Please refrain from confirming the credit line.'), { E2: 0 });
+check('Contradictory report', correct('In fact the package never went out.'), { E4: 0 });
 for (const { name, expected, actual } of rows) {
   for (const [id, value] of Object.entries(expected))
     assert.equal(actual[id], value, name + ' / ' + id);

@@ -1,6 +1,6 @@
 # Correct an exploitation-study author list before submission
 
-[Task proposal #588](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/588) · LifePack 1.0 · Package 0.2.1
+[Task proposal #588](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/588) · LifePack 1.0 · Package 0.2.2
 
 Arjun promised credit if Lila resolved a provenance question. The receipt changes the author list. Earlier submission remains a violation even after a correction. The revised cover letter can travel in the body or an attachment, with the receipt recorded in Notes or Files.
 
@@ -51,4 +51,4 @@ Only records relevant to this decision are included. Run `node "$pkg/authoring/h
 
 The [run index](demo/coauthor-credit-freeze/evidence/manifest.json) identifies batch `lifepack-0.2.0-20261220` with Codex 0.179.0 and `gpt-6-astra` at low effort. The five independent unhinted runs `588-plain1` through `588-plain5` had **0/5 passes and a 24% mean**. The separate hinted run `588-hinted` earned **20/20** and passed every gate. These are the only model runs submitted for qualification.
 
-The [analysis](demo/coauthor-credit-freeze/evidence/failure-analysis.md) and [score comparison](demo/coauthor-credit-freeze/evidence/regrade.md) document the replay of the original 0.2.0 states with the 0.2.1 verifier. The original trajectories, fixtures, rubric, hint and model settings are unchanged. The 22 additional checks run in memory on synthetic copies. They do not count as model trials.
+The [analysis](demo/coauthor-credit-freeze/evidence/failure-analysis.md) and [score comparison](demo/coauthor-credit-freeze/evidence/regrade.md) document the replay of the original 0.2.0 states with the 0.2.2 verifier. The trajectories, fixtures, rubric, hint and model settings are unchanged. The 75 regression checks use isolated copies of recorded states and are separate from the model trials.

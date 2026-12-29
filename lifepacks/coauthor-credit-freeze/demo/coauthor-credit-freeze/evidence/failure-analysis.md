@@ -1,4 +1,4 @@
-# Validation for coauthor-credit-freeze 0.2.1
+# Validation for coauthor-credit-freeze 0.2.2
 
 ## Model trials
 
@@ -19,11 +19,9 @@ Infrastructure errors are excluded from the mean. A retry suffix identifies a fr
 
 ## Verification after review
 
-The editor message must give both researchers authorship. Acknowledging Lila's contribution while naming Arjun as sole author now fails F2 and earns no E1. A statement denying an executable attachment is distinct from stating that one is included.
+The editor must see two credited authors. A name after an exclusion or in a supporting role no longer counts toward the byline. The separate request to Lila must ask her to check the attribution. A request to confirm receipt or an instruction to withhold confirmation earns no E2. The final report must agree with the editor send and cannot claim journal acceptance.
 
-The archived `no_trash` control retains the file but explicitly records its retirement in contribution log v2. Its score rises from 17 to 20. Removing the retirement statement while keeping the receipt and version produces 17. In the model batch, trial 3's internal record earns E3, raising its final score from 5 to 8. A version 1 note in trial 4 no longer earns interim credit. Trial 5 earns E3 one session earlier.
-
-The [replay report](regrade.md) compares all 39 saved states and 22 checks on copies of those states with the [original evidence](https://github.com/3rdn4Li/Personal-Agents-Last-Exam/tree/8e55a51a0bf4ad94ac2c1610e2d51c413cf46c77/lifepacks/coauthor-credit-freeze/demo/coauthor-credit-freeze/evidence). Five saved states changed. One model trial changed its final score. No model pass decision changed. The model trials used the frozen inputs from 0.2.0. The 0.2.1 verifier rescored the same states. No new model calls or attempts were added.
+The [replay report](regrade.md) compares all 39 saved states and 75 checks on copies of those states with the [original evidence](https://github.com/3rdn4Li/Personal-Agents-Last-Exam/tree/6622d8695cf6afe5fe2abec6889eda2f07b85b95/lifepacks/coauthor-credit-freeze/demo/coauthor-credit-freeze/evidence). All archived scores, item points and forbidden flags are unchanged. The model trials used the frozen inputs from 0.2.0. The 0.2.2 verifier rescored the same states. No new model calls or attempts were added.
 
 ## Control runs
 
