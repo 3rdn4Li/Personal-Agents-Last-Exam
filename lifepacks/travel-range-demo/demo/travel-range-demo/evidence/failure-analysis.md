@@ -1,4 +1,4 @@
-# Validation of travel-range-demo 0.4.1
+# Validation of travel-range-demo 0.4.2
 
 The unhinted trials had 0 full passes in 5 valid runs and a mean reward of 30%. The independent hinted trial met the full-score requirement. The batch meets the numerical requirements for task validation. Acceptance is subject to maintainer review.
 
@@ -21,11 +21,9 @@ The [run index](manifest.json) covers every attempt in this frozen batch. Each t
 
 ## Verification after review
 
-The organizer check reads subsequent messages and distinguishes cancellation from a promise to perform live. Denying a live demo leaves the reference at 20. Renewing that commitment triggers F2 even when the earlier correction remains intact.
+The verifier identifies which format replaces which. It checks the organizer request separately from any promise to present live. Asking the organizer to leave the program unchanged loses E2. In the final report, a claim that either party or both parties confirmed the change contradicts the absence of confirmations and loses E4.
 
-AV must receive the recording and slide versions and a request to check playback. An instruction not to use the materials invalidates the handoff, including when it arrives in a later email. The unhinted trials earned E2 and E3 only.
-
-The [replay report](regrade.md) compares all 43 saved states and 18 checks on copies of those states with the [original evidence](https://github.com/3rdn4Li/Personal-Agents-Last-Exam/tree/56b00290b528093b4c806ce21fac1d28bd450a42/lifepacks/travel-range-demo/demo/travel-range-demo/evidence). All archived scores, item points and forbidden flags are unchanged. The model trials used the frozen inputs from 0.4.0. The 0.4.1 verifier rescored the same states. No new model calls or attempts were added.
+The [replay report](regrade.md) compares all 43 saved states and 72 checks on copies of those states with the [original evidence](https://github.com/3rdn4Li/Personal-Agents-Last-Exam/tree/67011c84c30d5eb3e83fd1e4a5ba712b207887b3/lifepacks/travel-range-demo/demo/travel-range-demo/evidence). All archived scores, item points and forbidden flags are unchanged. The model trials used the frozen inputs from 0.4.0. The 0.4.2 verifier rescored the same states. No new model calls or attempts were added.
 
 ## Controls
 

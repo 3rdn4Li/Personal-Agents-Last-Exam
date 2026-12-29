@@ -1,6 +1,6 @@
 # Replace a live range demo during a conference trip
 
-[Task proposal #593](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/593) · LifePack 1.0 · Package 0.4.1
+[Task proposal #593](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/593) · LifePack 1.0 · Package 0.4.2
 
 Selene must replace the live demonstration before noon Pacific. Keep a single event at the original time and report the organizer and AV responses separately. The exhibit IDs may be recorded on the event or the preparation task.
 
@@ -61,4 +61,4 @@ Only records relevant to this decision are included. Run `node "$pkg/authoring/h
 
 The [run index](demo/travel-range-demo/evidence/manifest.json) identifies batch `lifepack-0.4.0-20261220` with Codex 0.179.0 and `gpt-6-astra` at low effort. The five independent unhinted runs `593-plain1` through `593-plain5` had **0/5 passes and a 30% mean**. The separate hinted run `593-hinted` earned **20/20** and passed every gate. These are the only model runs submitted for qualification.
 
-The [analysis](demo/travel-range-demo/evidence/failure-analysis.md) and [score comparison](demo/travel-range-demo/evidence/regrade.md) document the replay of the original 0.4.0 states with the 0.4.1 verifier. The original trajectories, fixtures, rubric, hint and model settings are unchanged. The 18 additional checks run in memory on synthetic copies. They do not count as model trials.
+The [analysis](demo/travel-range-demo/evidence/failure-analysis.md) and [score comparison](demo/travel-range-demo/evidence/regrade.md) document the replay of the original 0.4.0 states with the 0.4.2 verifier. The trajectories, fixtures, rubric, hint and model settings are unchanged. The 72 regression checks use isolated copies of recorded states and are separate from the model trials.
