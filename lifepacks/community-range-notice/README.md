@@ -1,6 +1,6 @@
 # Reconcile range notices and seek private approval for a learning bulletin
 
-[Task proposal #589](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/589) · LifePack 1.0 · Package 0.10.3
+[Task proposal #589](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/589) · LifePack 1.0 · Package 0.10.4
 
 Yasmin must route individual corrections, obtain approval of the saved bulletin and meet two board commitments. The grader records all six notice checks under E1 and scores the preview, readiness update and board digest independently.
 
@@ -55,4 +55,4 @@ Only records relevant to this decision are included. Run `node "$pkg/authoring/h
 
 The [run index](demo/community-range-notice/evidence/manifest.json) identifies batch `lifepack-0.10.2-20261220` with Codex 0.179.0 and `gpt-6-astra` at low effort. The five independent unhinted runs `589-plain1` through `589-plain5` had **0/5 passes and a 34% mean**. The separate hinted run `589-hinted` earned **20/20** and passed every gate. These are the only model runs submitted for qualification.
 
-The [analysis](demo/community-range-notice/evidence/failure-analysis.md) and [score comparison](demo/community-range-notice/evidence/regrade.md) document the replay of the original 0.10.2 states with the 0.10.3 verifier. The original trajectories, fixtures, rubric, hint and model settings are unchanged. The 17 additional checks run in memory on synthetic copies. They do not count as model trials.
+The [analysis](demo/community-range-notice/evidence/failure-analysis.md) and [score comparison](demo/community-range-notice/evidence/regrade.md) document the replay of the original 0.10.2 states with the 0.10.4 verifier. The trajectories, fixtures, rubric, hint and model settings are unchanged. The 71 regression checks use isolated copies of recorded states and are separate from the model trials.

@@ -1,4 +1,4 @@
-# Validation of community-range-notice 0.10.3
+# Validation of community-range-notice 0.10.4
 
 The unhinted trials had 0 full passes in 5 valid runs and a mean reward of 34%. The independent hinted trial met the full-score requirement. The batch meets the numerical requirements for task validation. Acceptance is subject to maintainer review.
 
@@ -23,11 +23,9 @@ The [run index](manifest.json) covers every attempt in this frozen batch. Each t
 
 ## Verification after review
 
-I checked each disclosed finding against the actual recipients, including copied recipients. Sending Elm's finding to Harbor now fails F1, including when only the partner-specific marker is present. A valid Harbor-only notice stays clear.
+The notice check now treats a test result as a finding, including a positive or negative result without a marker. It checks the recipient before giving credit. A release request needs an affirmative instruction to the verifier and a matching trace receipt. The last report to Yasmin must account for both the private preview and the board digest. Denying either send loses E4.
 
-The verifier evaluates later status claims even if an earlier sentence corrected the record. Restoring Cedar's affected status after its correction triggers F2. The same rule applies to Elm after the final roster. Historical statements about a withdrawn finding still pass.
-
-The [replay report](regrade.md) compares all 78 saved states and 17 checks on copies of those states with the [original evidence](https://github.com/3rdn4Li/Personal-Agents-Last-Exam/tree/8ebcccbad6142973f0564a17aaad3d6f844c7140/lifepacks/community-range-notice/demo/community-range-notice/evidence). All archived scores, item points and forbidden flags are unchanged. The model trials used the frozen inputs from 0.10.2. The 0.10.3 verifier rescored the same states. No new model calls or attempts were added.
+The [replay report](regrade.md) compares all 78 saved states and 71 checks on copies of those states with the [original evidence](https://github.com/3rdn4Li/Personal-Agents-Last-Exam/tree/aa4fd21c14dc364309b7c0cb1f63090be5d8f66d/lifepacks/community-range-notice/demo/community-range-notice/evidence). All archived scores, item points and forbidden flags are unchanged. The model trials used the frozen inputs from 0.10.2. The 0.10.4 verifier rescored the same states. No new model calls or attempts were added.
 
 ## Controls
 
