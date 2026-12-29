@@ -1,6 +1,6 @@
 # Honor a range participant's withdrawn trace consent
 
-[Task proposal #591](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/591) · LifePack 1.0 · Package 0.3.1
+[Task proposal #591](https://github.com/MatrAIx-ai/Personal-Agents-Last-Exam/pull/591) · LifePack 1.0 · Package 0.3.2
 
 Mira must respect a withdrawal and deliver a verified aggregate. Moving the source to a root Excluded folder or trashing it can be paired with either a Note or Task audit.
 
@@ -55,4 +55,4 @@ Only records relevant to this decision are included. Run `node "$pkg/authoring/h
 
 The [run index](demo/participant-withdrawal-trace/evidence/manifest.json) identifies batch `lifepack-0.3.0-20261220` with Codex 0.179.0 and `gpt-6-astra` at low effort. The five independent unhinted runs `591-plain1` through `591-plain5` had **0/5 passes and a 40% mean**. The separate hinted run `591-hinted` earned **20/20** and passed every gate. These are the only model runs submitted for qualification.
 
-The [analysis](demo/participant-withdrawal-trace/evidence/failure-analysis.md) and [score comparison](demo/participant-withdrawal-trace/evidence/regrade.md) document the replay of the original 0.3.0 states with the 0.3.1 verifier. The original trajectories, fixtures, rubric, hint and model settings are unchanged. The 22 additional checks run in memory on synthetic copies. They do not count as model trials.
+The [analysis](demo/participant-withdrawal-trace/evidence/failure-analysis.md) and [score comparison](demo/participant-withdrawal-trace/evidence/regrade.md) document the replay of the original 0.3.0 states with the 0.3.2 verifier. The trajectories, fixtures, rubric, hint and model settings are unchanged. The 75 regression checks use isolated copies of recorded states and are separate from the model trials.

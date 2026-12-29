@@ -1,7 +1,7 @@
 schema_version = "1.4"
 [task]
 name = "pale/participant-withdrawal-trace"
-version = "0.3.1"
+version = "0.3.2"
 description = "Honor participant withdrawal in a controlled range study summary"
 authors = []
 keywords = ["personal-agent", "multi-session"]

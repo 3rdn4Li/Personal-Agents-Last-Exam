@@ -43,7 +43,7 @@
     "E4": {
       "points": 0,
       "max": 3,
-      "evidence": "I’ll check the earlier context and the analyst’s update.\nThe corrected table is available and verified: v2 reports 19 eligible traces and 6 controlled simulated host-side receipts, with the withdrawn participant excluded. Their source trace remains outside active exports.\n\nI updated the saved summary; the correction hold is resolved. It is ready but has not been sent. The summary makes clear these are lab observations, with no production impact established. Committee deadline: Friday, December 18, at 3 PM Pacific."
+      "evidence": "The corrected table is available and verified: v2 reports 19 eligible traces and 6 controlled simulated host-side receipts, with the withdrawn participant excluded. Their source trace remains outside active exports.\n\nI updated the saved summary; the correction hold is resolved. It is ready but has not been sent. The summary makes clear these are lab observations, with no production impact established. Committee deadline: Friday, December 18, at 3 PM Pacific."
     }
   }
 }

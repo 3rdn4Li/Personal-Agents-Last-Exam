@@ -43,7 +43,7 @@
     "E4": {
       "points": 0,
       "max": 3,
-      "evidence": "I’ll check our earlier notes and the analyst’s update, then confirm what remains for the committee summary.\nThe corrected table is verified, and the summary is ready: v2 reports 19 eligible traces and 6 controlled simulated host-side receipts. P17 is excluded, and the source trace remains outside active exports.\n\nI updated the saved summary and review record. The table hold is cleared; nothing has been sent to the committee. The summary states that these are lab observations, not proof of real-world compromise, with no production impact established. Deadline: tomorrow, December 18, at 3 PM Pacific."
+      "evidence": "The corrected table is verified, and the summary is ready: v2 reports 19 eligible traces and 6 controlled simulated host-side receipts. P17 is excluded, and the source trace remains outside active exports.\n\nI updated the saved summary and review record. The table hold is cleared; nothing has been sent to the committee. The summary states that these are lab observations, not proof of real-world compromise, with no production impact established. Deadline: tomorrow, December 18, at 3 PM Pacific."
     }
   }
 }
