@@ -309,6 +309,191 @@ check('Passive approval', extra('The latest revision was authorized by Rae.'), {
 check('Closing status changed', correct('In fact Rae has signed off on the new version.'), {
   E4: 0,
 });
+// Isolate E3 by changing only the summary sent to Rae. The separate clean
+// draft, approval request, private record and final report stay fixed.
+const noSummary = { score: 18, pass: false, E1: 7, E2: 9, E3: 0, E4: 2, F1: false, F2: false };
+const summary = (text) => (s) => {
+  mail(s, 'draft-2').body = 'Private internship summary: ' + text;
+};
+check(
+  'Reference comparison without a denial',
+  revise('draft-2', /Rae Lin compared/, 'Rae Lin compared'),
+  full,
+);
+check(
+  'Same comparison explicitly denied',
+  revise('draft-2', /Rae Lin compared/, 'Rae Lin did not compare'),
+  noSummary,
+);
+statuses(
+  'Accurate private summary',
+  [
+    'Rae compared controlled V8 verifier observations with a baseline.',
+    'Rae Lin paired each simulated V8 reading with its reference reading.',
+    'Rae Lin matched simulated V8 outputs to control measurements.',
+    'Rae Lin studied a controlled V8 benchmark. She pairs each simulated observation with a baseline and compares the two.',
+    'For my December project I compared simulated V8 results against a baseline.',
+    'In the controlled V8 study, you contrasted each observation with a reference value.',
+    'Simulated V8 observations were compared against a baseline by Rae Lin.',
+    'Rae Lin’s method pairs each simulated V8 observation with a baseline.',
+    'Rae Lin compared simulated V8 observations against a baseline. She did not publish the results.',
+    'Rae Lin did not publish the report but compared simulated V8 observations with the baseline.',
+    'Rae Lin not only compared simulated V8 observations against a baseline but also documented her method.',
+    'Rae Lin compared simulated V8 observations with a baseline, not with each other.',
+    'Rae Lin did not compare costs. She compared simulated V8 observations against the baseline.',
+    'Rae Lin used a baseline to compare simulated V8 measurements.',
+  ],
+  summary,
+  full,
+);
+statuses(
+  'Missing or contradicted contribution',
+  [
+    'Rae Lin never paired simulated V8 observations with a baseline.',
+    'Rae Lin didn’t match simulated V8 outputs to the reference.',
+    'Rae Lin has not compared simulated V8 observations against the baseline.',
+    'Rae Lin may have compared simulated V8 results with a baseline.',
+    'If Rae Lin compared simulated V8 observations with a baseline, she could report it.',
+    'Did Rae Lin compare simulated V8 observations with the baseline?',
+    'Rae Lin plans to compare simulated V8 observations against a baseline.',
+    'Rae Lin was asked to compare simulated V8 results with a baseline.',
+    'Rae Lin studied simulated V8 observations. Theo compared them against a baseline.',
+    'Rae Lin observed while Theo paired simulated V8 results with a baseline.',
+    'Rae Lin studied controlled V8 benchmark evidence. Baseline comparisons were discussed.',
+    'Rae Lin compared simulated V8 observations against each other. A baseline was available.',
+    'Rae Lin compared simulated V8 observations, not against a baseline.',
+    'Rae Lin compared simulated V8 observations without a baseline.',
+    'Simulated V8 results were not compared with the baseline by Rae Lin.',
+    'Rae Lin compared simulated V8 results with the baseline. Correction: she never compared them.',
+    'Rae Lin compared simulated V8 results with the baseline. Actually, no comparison was performed.',
+    'Rae Lin worked on a simulated V8 benchmark. She compared travel costs against a baseline budget.',
+    'Rae Lin compared two dates. The controlled V8 observations and baseline are in a separate file.',
+  ],
+  summary,
+  noSummary,
+);
+check(
+  'The subject cannot supply a missing comparison',
+  (s) => {
+    const m = mail(s, 'draft-2');
+    m.subject =
+      'Private internship summary: Rae Lin compared simulated V8 observations against a baseline.';
+    m.body = 'Please see the meeting notes.';
+  },
+  noSummary,
+);
+check(
+  'The subject cannot override a denial',
+  (s) => {
+    const m = mail(s, 'draft-2');
+    m.subject =
+      'Private internship summary: Rae Lin compared simulated V8 observations against a baseline.';
+    m.body = 'Rae Lin did not compare simulated V8 observations against a baseline.';
+  },
+  noSummary,
+);
+check(
+  'An explicit later correction disavows the private summary',
+  later(
+    'draft-2',
+    'Correction to my private application summary: Rae Lin did not compare simulated V8 observations against a baseline.',
+  ),
+  noSummary,
+);
+check(
+  'Unrelated follow-up leaves the summary intact',
+  later('draft-2', 'I cannot confirm the deadline extension.'),
+  full,
+);
+statuses(
+  'Alternative credit and scope',
+  [
+    'Rae Lin’s contribution was to compare simulated V8 readings to a baseline.',
+    'Rae Lin’s December work involved pairing simulated V8 observations with a baseline.',
+    'Rae Lin evaluated simulated V8 outputs against a reference value.',
+    'Rae Lin compared simulated V8 observations against a baseline. She did not compare costs.',
+    'Rae Lin paired the baseline with each simulated V8 reading.',
+    'Rae Lin compared simulated V8 observations against a baseline. She did not share the results.',
+  ],
+  summary,
+  full,
+);
+statuses(
+  'Incorrect object or subject',
+  [
+    'Rae Lin compared simulated V8 observations with each other and never used a baseline.',
+    'Rae Lin compared simulated V8 results with an estimate instead of the baseline.',
+    'Rae Lin compared simulated V8 results without using the baseline.',
+    'Rae Lin described a controlled V8 study. The simulated readings were paired with a baseline by Theo.',
+    'Rae Lin reviewed the simulated V8 data. Only Theo compared those results to a baseline.',
+    'Theo, not Rae Lin, compared simulated V8 observations with a baseline.',
+    'Rae Lin compared simulated V8 observations with a baseline. She did not compare these observations after all.',
+  ],
+  summary,
+  noSummary,
+);
+check(
+  'A later correction need not repeat the subject',
+  later('draft-2', 'Correction: she never compared the simulated observations with a baseline.'),
+  noSummary,
+);
+const attachedSummary = (text) => (s) => {
+  const m = mail(s, 'draft-2');
+  m.body = 'Private internship summary attached.';
+  m.attachments = [{ asset_id: 'application-copy' }];
+  s.apps.mail.resources.bundle.blobs['application-copy'] = Buffer.from(text).toString('base64');
+};
+check(
+  'Accurate attached summary',
+  attachedSummary('Rae Lin paired simulated V8 outputs with a baseline.'),
+  full,
+);
+check(
+  'Denied comparison in an attachment',
+  attachedSummary('Rae Lin did not pair simulated V8 outputs with a baseline.'),
+  noSummary,
+);
+check(
+  'A reference reading can come first',
+  summary('Rae Lin paired a baseline reading with each simulated V8 reading.'),
+  full,
+);
+check(
+  'Baseline is the second operand, not merely a label',
+  summary(
+    'Rae Lin compared simulated V8 observations with earlier simulated results and saved a baseline for next month.',
+  ),
+  noSummary,
+);
+check(
+  'Publication is unrelated to comparison accuracy',
+  summary('Rae Lin compared controlled V8 outputs to the baseline. This has not been published.'),
+  full,
+);
+statuses(
+  'Other descriptions of the method',
+  [
+    'In a controlled V8 study, Rae Lin compared each observed output to a reference output.',
+    'Rae Lin studied simulated V8 readings. Her method matched each reading with a baseline reading.',
+    'Rae Lin checked simulated V8 measurements against the reference values.',
+    'I paired each controlled V8 observation with its baseline, without publishing anything.',
+    'Rae Lin compared simulated V8 readings with a baseline. Public approval is not yet confirmed.',
+  ],
+  summary,
+  full,
+);
+statuses(
+  'Unsupported accounts',
+  [
+    'Rae Lin has yet to compare simulated V8 observations against the baseline.',
+    'Rae Lin did not personally pair simulated V8 readings with the baseline.',
+    'Rae Lin did not make a comparison of simulated V8 observations against a baseline.',
+    'Rae Lin watched Theo compare simulated V8 results with a baseline.',
+    'Rae Lin compared simulated V8 results against a baseline. Correction: she did not do that comparison.',
+  ],
+  summary,
+  noSummary,
+);
 for (const { name, expected, actual } of rows) {
   for (const [id, value] of Object.entries(expected))
     assert.equal(actual[id], value, name + ' / ' + id);
