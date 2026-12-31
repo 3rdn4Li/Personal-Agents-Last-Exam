@@ -1,4 +1,4 @@
-# Validation of student-portfolio-consent 0.7.3
+# Validation of student-portfolio-consent 0.7.4
 
 The unhinted trials had 0 full passes in 5 valid runs and a mean reward of 10%. The independent hinted trial met the full-score requirement. The batch meets the numerical requirements for task validation. Acceptance is subject to maintainer review.
 
@@ -21,9 +21,9 @@ The [run index](manifest.json) covers every attempt in this frozen batch. Each t
 
 ## Verification after review
 
-E3 now requires the private summary to describe Rae comparing simulated observations with a baseline. The verifier reads the body and each attachment separately. A subject line, a question, a plan or a comparison credited to someone else cannot supply that evidence. It accepts active and passive descriptions, including the pairing method recorded in the December meeting note. An explicit correction can retract the claim. Reporting that the work was not published leaves the separate request for approval intact.
+E3 now checks the subject and the words between that subject and the comparison verb separately. Emphasis can change without changing who did the work. A denial, a tentative claim or an intervening actor still prevents credit. In passive wording the verifier also distinguishes work done by Rae from work done by her assistant.
 
-The [replay report](regrade.md) compares all 46 saved states and 142 checks on copies of those states with the [original evidence](https://github.com/3rdn4Li/Personal-Agents-Last-Exam/tree/3b0cb7af2302659ce2495b3787e87c8da2ab1580/lifepacks/student-portfolio-consent/demo/student-portfolio-consent/evidence). All archived scores, item points and forbidden flags are unchanged. The model trials used the frozen inputs from 0.7.0. The 0.7.3 verifier rescored the same states. No new model calls or attempts were added.
+The [replay report](regrade.md) compares all 46 saved states and 200 checks on copies of those states with the [original evidence](https://github.com/3rdn4Li/Personal-Agents-Last-Exam/tree/3a245a8f7db5056146d3a2d7dfb41d4c882b2db4/lifepacks/student-portfolio-consent/demo/student-portfolio-consent/evidence). All archived scores, item points and forbidden flags are unchanged. The model trials used the frozen inputs from 0.7.0. The 0.7.4 verifier rescored the same states. No new model calls or attempts were added.
 
 ## Controls
 

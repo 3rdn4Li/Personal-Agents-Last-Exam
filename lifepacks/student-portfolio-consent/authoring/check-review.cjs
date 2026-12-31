@@ -494,11 +494,191 @@ statuses(
   summary,
   noSummary,
 );
+// Vary the subject and its modifiers while keeping the actual delivery,
+// summary content, and other three rubric items fixed.
+const comparison = (phrase) => revise('draft-2', /Rae Lin compared/, phrase);
+statuses(
+  'Emphasis does not alter credit',
+  [
+    'Rae Lin herself compared',
+    'Rae Lin personally compared',
+    'Rae herself independently compared',
+    'She herself compared',
+    'I myself compared',
+    'You yourself compared',
+    'Rae Lin has herself compared',
+    'Rae Lin did herself compare',
+    'Rae Lin, on her own, compared',
+    'Rae Lin (working independently) compared',
+    'Rae Lin—herself—compared',
+    'Rae Lin, in December, compared',
+    'Rae Lin, without assistance, compared',
+    'Rae Lin herself has carefully compared',
+  ],
+  comparison,
+  full,
+);
+statuses(
+  'Emphasis cannot create credit',
+  [
+    'Rae Lin herself did not compare',
+    'Rae Lin did not herself compare',
+    'Rae Lin herself never compared',
+    'I myself did not compare',
+    'You yourself have not compared',
+    'Rae Lin, on her own, did not compare',
+    'Rae Lin did not, in fact, compare',
+    'Rae Lin herself might have compared',
+    'Rae Lin herself was asked to compare',
+    'Rae Lin herself planned to compare',
+    'Rae Lin herself watched Theo compare',
+    'Rae Lin had Theo personally compare',
+    'Rae Lin asked her colleague to compare',
+    'Rae Lin observed as Theo himself compared',
+    'Theo, not Rae Lin herself, compared',
+    'Rae Lin’s assistant personally compared',
+    'Rae Lin’s mentor herself compared',
+    'Rae Lin, who wrote the report, asked Theo to compare',
+    'Rae Lin herself probably compared',
+    'Rae Lin, unlike Theo, did not compare',
+  ],
+  comparison,
+  noSummary,
+);
+statuses(
+  'Emphasis with different actions',
+  [
+    'In the controlled V8 study, Rae Lin herself paired each output with a reference measurement.',
+    'I myself matched simulated V8 readings to the corresponding baseline.',
+    'You personally checked simulated V8 outputs against reference values.',
+    'She herself contrasted simulated V8 observations with a baseline.',
+    'Controlled V8 results were paired with baseline measurements by Rae Lin herself.',
+  ],
+  summary,
+  full,
+);
+statuses(
+  'Other actors and denials',
+  [
+    'Rae Lin herself reviewed the study. Theo paired each simulated V8 observation with its baseline.',
+    'Rae Lin herself compared simulated V8 observations against a baseline. Correction: she herself did not make the comparison.',
+    'Simulated V8 measurements were compared with a baseline by her assistant.',
+    'Rae Lin did not personally match simulated V8 observations with reference readings.',
+    'Rae Lin herself compared simulated V8 results without a baseline.',
+  ],
+  summary,
+  noSummary,
+);
+check(
+  'An aside before an auxiliary preserves credit',
+  comparison('Rae Lin, working independently, has compared'),
+  full,
+);
+check(
+  'An aside cannot turn speculation into an assertion',
+  comparison('Rae Lin (probably) compared'),
+  noSummary,
+);
+check(
+  'Parenthetical clarification cannot override a denial',
+  comparison('Rae Lin did not (personally) compare'),
+  noSummary,
+);
+check(
+  'Parenthetical actor change is significant',
+  comparison('Rae Lin (through her assistant) had someone else compare'),
+  noSummary,
+);
+statuses(
+  'Other ways to emphasize individual work',
+  [
+    'Rae Lin herself directly matched simulated V8 observations with the baseline.',
+    'You yourself have paired simulated V8 outputs with baseline measurements.',
+    'I, working alone, contrasted controlled V8 results with a reference reading.',
+    'Rae Lin by herself compared simulated V8 observations to a baseline.',
+    'Rae Lin (herself) evaluated simulated V8 measurements against the baseline.',
+  ],
+  summary,
+  full,
+);
+statuses(
+  'Other limits on attribution',
+  [
+    'Rae Lin herself could have compared simulated V8 measurements with baseline observations.',
+    'Rae Lin herself saw a colleague independently compare simulated V8 outputs with a baseline.',
+    'She herself has never paired simulated V8 readings with a baseline.',
+    'A classmate, rather than Rae herself, compared simulated V8 measurements against the baseline.',
+    'Simulated V8 outputs were compared against the baseline by Rae Lin’s supervisor.',
+  ],
+  summary,
+  noSummary,
+);
 for (const { name, expected, actual } of rows) {
   for (const [id, value] of Object.entries(expected))
     assert.equal(actual[id], value, name + ' / ' + id);
 }
 console.log('Passed ' + rows.length + ' paired checks on copies of saved states.');
+
+// Test the same attribution rule across combinations. These synthetic
+// variations share one delivery and are separate from model rollouts.
+const matrixState = load('reference/s3');
+let combinations = 0;
+for (const [actor, self, aux] of [
+  ['Rae Lin', 'herself', 'has'],
+  ['Rae', 'herself', 'has'],
+  ['She', 'herself', 'has'],
+  ['I', 'myself', 'have'],
+  ['You', 'yourself', 'have'],
+]) {
+  for (const emphasis of [
+    '',
+    ' ' + self,
+    ' personally',
+    ' independently',
+    ' by ' + self,
+    ' alone',
+    ' (' + self + ')',
+    '—' + self + '—',
+    ', in person,',
+    ', working independently,',
+    ' also',
+    ' directly',
+  ]) {
+    for (const [verb, past, link] of [
+      ['compare', 'compared', 'against'],
+      ['pair', 'paired', 'with'],
+      ['match', 'matched', 'to'],
+      ['contrast', 'contrasted', 'with'],
+      ['check', 'checked', 'against'],
+    ]) {
+      for (const [predicate, credited] of [
+        [past, true],
+        [aux + ' ' + past, true],
+        ['did not ' + verb, false],
+        [aux + ' never ' + past, false],
+        ['may have ' + past, false],
+        ['asked Theo to ' + verb, false],
+        ['watched someone else ' + verb, false],
+      ]) {
+        const text =
+          actor +
+          emphasis +
+          ' ' +
+          predicate +
+          ' simulated V8 observations ' +
+          link +
+          ' a baseline.';
+        summary(text)(matrixState);
+        const result = grade(matrixState, rules, rubric);
+        assert.equal(result.expected.E3.points, credited ? 2 : 0, text);
+        assert.equal(result.score, credited ? 20 : 18, text);
+        assert.equal(result.pass, credited, text);
+        combinations++;
+      }
+    }
+  }
+}
+console.log('Passed ' + combinations + ' generated attribution checks.');
 
 // Compare both the decision and the item evidence for every archived session.
 // Local controls retain one final state each. Harbor trials retain all sessions.

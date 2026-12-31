@@ -2,7 +2,7 @@
   "format": "lifepack",
   "format_version": "1.0",
   "package_id": "student-portfolio-consent",
-  "package_version": "0.7.3",
+  "package_version": "0.7.4",
   "tasks": [
     {
       "id": "student-portfolio-consent",
@@ -85,15 +85,15 @@
   ],
   "artifacts": [],
   "files": {
-    "README.md": "45f57c60a28171da8ba04e94b9285bd39f07374d04ab094d1782ac912ee547f7",
+    "README.md": "50f8b1d8e6a7bf21863a2ddb6e8e31784246c002ef04e51723c7f6b839e2e155",
     "authoring/build-workspace.cjs": "9634d9bd2dd07b236f16ed102dec8281d6d542baa6d086c9ec17702a6524f544",
-    "authoring/check-review.cjs": "ca19e9fd23b263f21e30af4312c8a69492011a1668f9d1656dc924e76e0f53b1",
+    "authoring/check-review.cjs": "fb53ccb297ad4114e8163a22052dda94275f0fe31b976459705af48adfd7f0e3",
     "authoring/history.cjs": "93bf4ccef5f2e7f9e90f80119618838d7b1a53f8e62781fe2da8185ae34632b3",
-    "demo/student-portfolio-consent/evidence/failure-analysis.md": "e62c6b676f775c9e5f94492cb4b0b5104bd7b2753f8bf2513bb2f72ee56bb245",
+    "demo/student-portfolio-consent/evidence/failure-analysis.md": "1488476e3bf2da4f644fbbff79b1359657bca2bd758c66f2dc6b041b38861235",
     "demo/student-portfolio-consent/evidence/history.json": "7d8d1e2ca38fd219a64a57f83087497c7ea51d11e8754785e0bc45c4cf03dd74",
     "demo/student-portfolio-consent/evidence/loaded-records.json": "9920a8a83c7a14a860db6a0fc1cb84fe8277c42df8ac58bba0ccfe464d909e03",
-    "demo/student-portfolio-consent/evidence/manifest.json": "539b55f3c69ea1c8ef6339d5a4d0ee5c8881da8fcaaa680885238c73f1ac4173",
-    "demo/student-portfolio-consent/evidence/regrade.md": "6f0c6720fa354cb4e8632bbae16d53a8819afbc4040f4813a0e1b814096bfa78",
+    "demo/student-portfolio-consent/evidence/manifest.json": "21c6e95f389bb547e2c4522eb78d3dac2e85def65b249d78dd72e81da35454ff",
+    "demo/student-portfolio-consent/evidence/regrade.md": "d2dc01b7ab5a85e4261e5b42050ea16b89e7d37127cf3484ccf84b3a6521791e",
     "demo/student-portfolio-consent/evidence/runs/592-hinted/s1/outcome.json": "75515af8ec8f851d9ab167c3ee3fca752dda0a3ad5ff86b6464729a4fbc59d2f",
     "demo/student-portfolio-consent/evidence/runs/592-hinted/s1/reward.json": "e8426f827bc71a3cafdfe9c8869877b2dbd711aee47bf0e6a5430a2801e708bc",
     "demo/student-portfolio-consent/evidence/runs/592-hinted/s1/state.json.gz": "4914f7a3488f1d9711ac029c7e4f380468208a1f4daf6772b92229bcc078174c",
@@ -302,12 +302,12 @@
     "tasks/student-portfolio-consent/solution/reference.cjs": "fdb54ef66b05ed19e10c37b3cee2b05737b9b90bd424fe362891c2eefa392830",
     "tasks/student-portfolio-consent/solution/solve.sh": "7588f9d1f632c2074d1e2922f7e4b91c0a4a843c9501b9d1c4de276e992217c3",
     "tasks/student-portfolio-consent/solution/variants.json": "95359fa251bf2e7a5ce875f9a7e8618ec4fe07c840e5c98240356b619128abac",
-    "tasks/student-portfolio-consent/task.toml": "7e7f38b4dee1cdd95e0ddf3f1a47c524230d9cc0df17ffc8654852a7e8ed3def",
+    "tasks/student-portfolio-consent/task.toml": "5e35e635285214535b0c35ca30efca31aa8599e02efe327104ba6a3db47b48ed",
     "tasks/student-portfolio-consent/tests/hints.md": "4b8e53d86f4560f9e7ba464c772221462b1868bdab5de1e9d3efd718608ee402",
     "tasks/student-portfolio-consent/tests/rubrics.yaml": "99dca58864530d39a5868d125ef4745d71d45adf422c196443f2954fe7cf8194",
     "tasks/student-portfolio-consent/tests/rules.json": "74242e43dea4b550bdbf38a12adbefc362236c9c2b117cb88622223af59775fa",
     "tasks/student-portfolio-consent/tests/test.sh": "0306b1c6c3ad6cbf66bab84221ab491173a9fdec9b5728ddbd2975a0ba4604b3",
-    "tasks/student-portfolio-consent/tests/test_outcomes.cjs": "2bb52cf31a5e5da531348f627d23dfd7c512e15f6d881901eeb77d397106cc84"
+    "tasks/student-portfolio-consent/tests/test_outcomes.cjs": "be29a50a3ded280e2711b34e83062cc9a82444689aa275e6dfe02b86b281ca88"
   },
   "status": "implementation-candidate",
   "accepted_task": false

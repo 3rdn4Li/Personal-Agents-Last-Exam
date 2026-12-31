@@ -262,17 +262,74 @@ function grade(s, r, rubric) {
   const compare =
     /\b(?:compar(?:e[ds]?|ing|isons?)|pair(?:s|ed|ing)?|match(?:es|ed|ing)?|contrast(?:s|ed|ing)?|check(?:s|ed|ing)?|evaluat(?:e[ds]?|ing)|measur(?:e[ds]?|ing))\b/gi;
   const author = /\b(?:Rae(?: Lin)?|I|you|she|her method|her approach)\b/i;
+  // Recognize emphasis separately from the subject. A modifier may be
+  // unpunctuated or set off with commas, dashes or parentheses.
+  function modifier(words) {
+    return (
+      /^(?:(?:by )?(?:myself|yourself|herself)|on (?:my|your|her) own|(?:working )?(?:alone|independently)|without (?:help|assistance)|in (?:fact|person)|[a-z]+ly)$/i.test(
+        words,
+      ) || /^(?:in|during) (?:[A-Z][a-z]+|the (?:study|experiment|trial))$/.test(words)
+    );
+  }
+  function attributionPrefix(prefix) {
+    // Remove an aside only when the entire phrase is a modifier. Start
+    // with the last pair of commas to leave any salutation intact.
+    return prefix
+      .replace(/\(([^()]*)\)|—([^—]*)—/g, (match, parens, dash) =>
+        modifier((parens ?? dash).trim()) ? ' ' : match,
+      )
+      .replace(/,([^,]*),([^,]*)$/, (match, words, tail) =>
+        modifier(words.trim()) ? ' ' + tail : match,
+      )
+      .replace(/\s+/g, ' ')
+      .trimEnd();
+  }
+
+  function hasActiveSubject(prefix) {
+    const subject = [
+      ...prefix.matchAll(
+        /\b(?:Rae(?: Lin)?(?:'s (?:method|approach))?|I|you|she|her (?:method|approach))\b/gi,
+      ),
+    ].at(-1);
+    if (
+      !subject ||
+      /\b(?:not|instead of|rather than|excluding|without)\s*$/i.test(prefix.slice(0, subject.index))
+    )
+      return false;
+    // Read the entire gap up to the comparison verb. No wildcard here:
+    // a new subject or an intervening main verb changes who did the work.
+    const gap = prefix.slice(subject.index + subject[0].length).trim();
+    if (!gap || modifier(gap)) return true;
+    const words = gap
+      .replace(
+        /\b(?:used (?:a |the )?baseline to|by (?:myself|yourself|herself)|on (?:my|your|her) own)\b/gi,
+        ' ',
+      )
+      .trim();
+    return (
+      !words ||
+      words
+        .split(/\s+/)
+        .every(
+          (word) => /^(?:did|does|not|never|has|have|had|also|both)$/i.test(word) || modifier(word),
+        )
+    );
+  }
+
+  // A passive agent must end at a phrase boundary. A possessive like
+  // “by her colleague” or “by Rae's mentor” names a different contributor.
+  const passiveAgent =
+    /\bby (?:Rae(?: Lin)?|her|you|me)(?: (?:herself|yourself|myself|personally))?(?=\s*(?:[.,;!?)]|$)| (?:in|for|during|on|as|with|using|against|to)\b)/i;
+
   function comparisonClaim(line, action, carriesSubject) {
-    const before = line.slice(0, action.index);
+    const before = attributionPrefix(line.slice(0, action.index));
     const after = line.slice(action.index + action[0].length);
-    const actor =
-      /\b(?:Rae(?: Lin)?(?:'s (?:method|approach))?|I|you|she|her (?:method|approach))\b(?: (?:did|does|not|never|has|have|had|also|both|[a-z]+ly|used (?:a |the )?baseline to))*\s*$/i;
-    const passive = /\bby (?:Rae(?: Lin)?|her|you|me)\b/i.test(after);
+    const passive = passiveAgent.test(after);
     const method =
       /\b(?:Rae(?: Lin)?'s|her|my|your) (?:December )?(?:work|method|approach|contribution) (?:involves?|involved|consists? of|was to|is to|was|is)\s*$/i.test(
         before,
       );
-    const active = actor.test(before) || method || (carriesSubject && !before.trim());
+    const active = hasActiveSubject(before) || method || (carriesSubject && !before.trim());
     if (/\bno (?:baseline )?(?:comparison|pairing|matching)\b/i.test(line)) return -1;
     if (!active && !passive && !author.test(before)) return 0;
     // A denial can refer back to the method by pronoun. Ignore denials
@@ -288,7 +345,9 @@ function grade(s, r, rubric) {
     if (!active && !passive) return 0;
     // Exclude requests, intentions, and nouns that merely label a topic.
     if (
-      /\b(?:will|would|might|could|whether|should|yet to|plan to)\b/i.test(before) ||
+      /\b(?:will|would|might|could|whether|should|yet to|plan to|probably|possibly|allegedly|supposedly|potentially)\b/i.test(
+        line.slice(0, action.index),
+      ) ||
       (!method && /^(?:comparisons?|matching|pairing)$/i.test(action[0]))
     )
       return 0;
