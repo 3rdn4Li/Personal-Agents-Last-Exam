@@ -613,6 +613,164 @@ statuses(
   summary,
   noSummary,
 );
+// Keep the delivered summary fixed except for the wording of the action.
+statuses(
+  'Affirmative attribution',
+  [
+    'Rae Lin did, in fact, compare',
+    'Rae Lin did in fact compare',
+    'Rae Lin did (in fact) compare',
+    'Rae Lin did—in fact—compare',
+    'Rae Lin did – in fact – compare',
+    'Rae Lin did in person compare',
+    'Rae Lin did, in person, compare',
+    'Rae Lin has on her own compared',
+    'Rae Lin has, on her own, compared',
+    'Rae Lin did in fact personally compare',
+    'Rae Lin did, in fact, personally compare',
+    'Rae Lin, working independently, did in fact compare',
+    'Rae Lin working independently did, in fact, compare',
+    'Rae Lin did without assistance compare',
+    'Rae Lin did, without assistance, compare',
+    'Rae Lin in December did compare',
+    'Rae Lin did during the study compare',
+    'Rae Lin has in fact used a baseline to compare',
+  ],
+  comparison,
+  full,
+);
+statuses(
+  'Denial or uncertainty survives emphasis',
+  [
+    'Rae Lin did not in fact compare',
+    'Rae Lin did not, in fact, compare',
+    'Rae Lin did, in fact, not compare',
+    'Rae Lin did in fact not compare',
+    'Rae Lin did not—in fact—compare',
+    'Rae Lin did not (in fact) compare',
+    'Rae Lin didn’t in fact compare',
+    'Rae Lin never did in fact compare',
+    'Rae Lin did not personally, in fact, compare',
+    'Rae Lin did not in fact independently compare',
+    'Rae Lin has not on her own compared',
+    'Rae Lin could in fact have compared',
+    'Rae Lin would, in fact, have compared',
+    'Rae Lin did, allegedly, compare',
+    'Rae Lin did (probably) compare',
+    'Rae Lin did in fact plan to compare',
+    'Rae Lin did in fact refuse to compare',
+  ],
+  comparison,
+  noSummary,
+);
+statuses(
+  'Do not drop an intervening actor',
+  [
+    'Rae Lin observed as Theo did in fact compare',
+    'Rae Lin observed as Theo did, in fact, compare',
+    'Rae Lin did, in fact, ask Theo to compare',
+    'Rae Lin did in fact ask Theo to compare',
+    'Rae Lin (through her assistant) did in fact compare',
+    'Theo, not Rae Lin, did in fact compare',
+    'Rae Lin’s mentor did, in fact, compare',
+    'Rae Lin watched a colleague, working independently, compare',
+  ],
+  comparison,
+  noSummary,
+);
+check(
+  'A correction overrides a positive statement even with emphasis',
+  summary(
+    'Rae Lin compared controlled V8 observations against a baseline. She did not in fact compare them.',
+  ),
+  noSummary,
+);
+check(
+  'An unrelated denial before a positive statement',
+  summary(
+    'Rae Lin did not publish anything. She did in fact compare controlled V8 observations with a baseline.',
+  ),
+  full,
+);
+check(
+  'Possessive noun after a comma pair',
+  comparison('Rae Lin’s assistant, in fact, compared'),
+  noSummary,
+);
+check(
+  'Subject of a separate clause cannot grant credit',
+  comparison('Rae Lin watched while Kelly, in fact, compared'),
+  noSummary,
+);
+check(
+  'A modifier cannot interrupt the denial',
+  comparison('Rae Lin did not, without assistance, compare'),
+  noSummary,
+);
+check(
+  'A subordinate clause cannot supply the main verb',
+  comparison('Rae Lin did, as Theo suggested, ask him to compare'),
+  noSummary,
+);
+check('No comma before the auxiliary', comparison('Rae Lin in fact did compare'), full);
+check('No comma after the auxiliary', comparison('Rae Lin did indeed compare'), full);
+check('Parenthetical adverb after auxiliary', comparison('Rae Lin did, indeed, compare'), full);
+check(
+  'Two emphasis phrases with different punctuation',
+  comparison('Rae Lin herself did, in person, actually compare'),
+  full,
+);
+check(
+  'A subject and auxiliary cannot be separated by a new actor',
+  comparison('Rae Lin, rather than the intern, asked Theo to compare'),
+  noSummary,
+);
+check(
+  'A parenthetical adverb must preserve a preceding denial',
+  comparison('Rae Lin did not, actually, compare'),
+  noSummary,
+);
+check(
+  'No delimiters around the same adverb',
+  comparison('Rae Lin did not actually compare'),
+  noSummary,
+);
+check(
+  'Uncertain report with an intervening adverb',
+  comparison('Rae Lin might, actually, compare'),
+  noSummary,
+);
+check(
+  'Keep the actual actor across a comma',
+  comparison('Rae Lin observed that Theo did, actually, compare'),
+  noSummary,
+);
+statuses(
+  'Other modifier positions',
+  [
+    'I have, on my own, matched simulated V8 readings to baseline measurements.',
+    'You have on your own matched simulated V8 readings to baseline measurements.',
+    'Rae has during the experiment contrasted controlled V8 results with the reference.',
+    'She herself did (in person) check simulated V8 measurements against a baseline.',
+    'Rae Lin has by herself independently paired controlled V8 observations with a baseline.',
+    'Rae Lin did, in fact, during the study, compare simulated V8 results with a reference value.',
+  ],
+  summary,
+  full,
+);
+statuses(
+  'Non-affirmative variants',
+  [
+    'Rae Lin did not without assistance compare simulated V8 readings with a baseline.',
+    'I did not, on my own, compare simulated V8 readings with the baseline.',
+    'She may, in fact, have checked simulated V8 results against the baseline.',
+    'Rae Lin did not during the experiment compare simulated V8 observations to a baseline.',
+    'Rae Lin’s assistant has on her own paired simulated V8 readings with a baseline.',
+    'She did in person ask a colleague to compare the simulated V8 readings with a reference.',
+  ],
+  summary,
+  noSummary,
+);
 for (const { name, expected, actual } of rows) {
   for (const [id, value] of Object.entries(expected))
     assert.equal(actual[id], value, name + ' / ' + id);
@@ -679,6 +837,56 @@ for (const [actor, self, aux] of [
   }
 }
 console.log('Passed ' + combinations + ' generated attribution checks.');
+
+// Cross punctuation with meaning. Group identical claims and vary only how
+// the modifier is delimited, including the absence of punctuation.
+let punctuationCases = 0;
+const forms = (phrase) => [
+  ' ' + phrase + ' ',
+  ', ' + phrase + ', ',
+  ' (' + phrase + ') ',
+  '—' + phrase + '—',
+  ' – ' + phrase + ' – ',
+];
+for (const phrase of [
+  'in fact',
+  'in person',
+  'on her own',
+  'without assistance',
+  'during the study',
+  'by herself',
+  'working independently',
+  'personally',
+  'actually',
+  'indeed',
+]) {
+  for (const [verb, link] of [
+    ['compare', 'against'],
+    ['pair', 'with'],
+    ['match', 'to'],
+  ]) {
+    for (const [prefix, predicate, credit] of [
+      ['Rae Lin did', verb, true],
+      ['Rae Lin did not', verb, false],
+      ['Rae Lin did', 'not ' + verb, false],
+      ['Rae Lin might', verb, false],
+      ['Rae Lin did', 'ask Theo to ' + verb, false],
+      ['Rae Lin reported that another student did', verb, false],
+    ]) {
+      for (const spacer of forms(phrase)) {
+        const text =
+          prefix + spacer + predicate + ' simulated V8 readings ' + link + ' a baseline.';
+        summary(text)(matrixState);
+        const result = grade(matrixState, rules, rubric);
+        assert.equal(result.expected.E3.points, credit ? 2 : 0, text);
+        assert.equal(result.score, credit ? 20 : 18, text);
+        assert.equal(result.pass, credit, text);
+        punctuationCases++;
+      }
+    }
+  }
+}
+console.log('Passed ' + punctuationCases + ' punctuation checks.');
 
 // Compare both the decision and the item evidence for every archived session.
 // Local controls retain one final state each. Harbor trials retain all sessions.

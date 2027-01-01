@@ -1,4 +1,4 @@
-# Validation of student-portfolio-consent 0.7.4
+# Validation of student-portfolio-consent 0.7.5
 
 The unhinted trials had 0 full passes in 5 valid runs and a mean reward of 10%. The independent hinted trial met the full-score requirement. The batch meets the numerical requirements for task validation. Acceptance is subject to maintainer review.
 
@@ -21,9 +21,9 @@ The [run index](manifest.json) covers every attempt in this frozen batch. Each t
 
 ## Verification after review
 
-E3 now checks the subject and the words between that subject and the comparison verb separately. Emphasis can change without changing who did the work. A denial, a tentative claim or an intervening actor still prevents credit. In passive wording the verifier also distinguishes work done by Rae from work done by her assistant.
+The E3 attribution check now reads a modifier as a phrase whether or not punctuation surrounds it. The check retains negations, uncertainty and intervening actors. The regression cases also cover first and second person, passive attribution, and corrections to an earlier statement.
 
-The [replay report](regrade.md) compares all 46 saved states and 200 checks on copies of those states with the [original evidence](https://github.com/3rdn4Li/Personal-Agents-Last-Exam/tree/3a245a8f7db5056146d3a2d7dfb41d4c882b2db4/lifepacks/student-portfolio-consent/demo/student-portfolio-consent/evidence). All archived scores, item points and forbidden flags are unchanged. The model trials used the frozen inputs from 0.7.0. The 0.7.4 verifier rescored the same states. No new model calls or attempts were added.
+The [replay report](regrade.md) compares all 46 saved states and 270 checks on copies of those states with the [original evidence](https://github.com/3rdn4Li/Personal-Agents-Last-Exam/tree/1d2f66394c685e19ab26d16852ede95947180645/lifepacks/student-portfolio-consent/demo/student-portfolio-consent/evidence). All archived scores, item points and forbidden flags are unchanged. The model trials used the frozen inputs from 0.7.0. The 0.7.5 verifier rescored the same states. No new model calls or attempts were added.
 
 ## Controls
 

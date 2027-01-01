@@ -7,7 +7,7 @@ const sha = (x) => crypto.createHash('sha256').update(x).digest('hex');
 
 // Keep scope local: a denial in another clause need not negate this action.
 // Preserve questions for requests, but never count them as completed acts.
-function statements(text) {
+function statements(text, splitCorrections = true) {
   return String(text || '')
     .replace(/[’]/g, "'")
     .replace(/\bwon't\b/gi, 'will not')
@@ -15,8 +15,9 @@ function statements(text) {
     .replace(/n't\b/gi, ' not')
     .replace(/\b(I|we)'ll\b/gi, '$1 will')
     .replace(/\bnot only\b/gi, 'both')
-    .split(
-      /(?<=[.!?])\s+|[;\n]+|\b(?:but|however|on the other hand)\b|,\s*(?=(?:actually|instead|correction|please))/i,
+    .split(/(?<=[.!?])\s+|[;\n]+|\b(?:but|however|on the other hand)\b/i)
+    .flatMap((line) =>
+      splitCorrections ? line.split(/,\s*(?=(?:actually|instead|correction|please))/i) : [line],
     )
     .map((x) =>
       x
@@ -262,58 +263,46 @@ function grade(s, r, rubric) {
   const compare =
     /\b(?:compar(?:e[ds]?|ing|isons?)|pair(?:s|ed|ing)?|match(?:es|ed|ing)?|contrast(?:s|ed|ing)?|check(?:s|ed|ing)?|evaluat(?:e[ds]?|ing)|measur(?:e[ds]?|ing))\b/gi;
   const author = /\b(?:Rae(?: Lin)?|I|you|she|her method|her approach)\b/i;
-  // Recognize emphasis separately from the subject. A modifier may be
-  // unpunctuated or set off with commas, dashes or parentheses.
-  function modifier(words) {
-    return (
-      /^(?:(?:by )?(?:myself|yourself|herself)|on (?:my|your|her) own|(?:working )?(?:alone|independently)|without (?:help|assistance)|in (?:fact|person)|[a-z]+ly)$/i.test(
-        words,
-      ) || /^(?:in|during) (?:[A-Z][a-z]+|the (?:study|experiment|trial))$/.test(words)
-    );
-  }
-  function attributionPrefix(prefix) {
-    // Remove an aside only when the entire phrase is a modifier. Start
-    // with the last pair of commas to leave any salutation intact.
-    return prefix
-      .replace(/\(([^()]*)\)|—([^—]*)—/g, (match, parens, dash) =>
-        modifier((parens ?? dash).trim()) ? ' ' : match,
-      )
-      .replace(/,([^,]*),([^,]*)$/, (match, words, tail) =>
-        modifier(words.trim()) ? ' ' + tail : match,
-      )
+  // Only normalize the gap between the last potential subject and the
+  // action. Punctuation is spacing, not permission to drop an entire aside.
+  // Match multiword modifiers before splitting the remaining words.
+  const creditSubject =
+    /\b(?:Rae(?: Lin)?(?:'s (?:method|approach))?|I|you|she|her (?:method|approach))\b/gi;
+  function attribution(prefix) {
+    const subject = [...prefix.matchAll(creditSubject)].at(-1);
+    const end = subject ? subject.index + subject[0].length : 0;
+    const gap = prefix
+      .slice(end)
+      .replace(/[,()[\]—–]/g, ' ')
       .replace(/\s+/g, ' ')
-      .trimEnd();
-  }
-
-  function hasActiveSubject(prefix) {
-    const subject = [
-      ...prefix.matchAll(
-        /\b(?:Rae(?: Lin)?(?:'s (?:method|approach))?|I|you|she|her (?:method|approach))\b/gi,
-      ),
-    ].at(-1);
-    if (
-      !subject ||
-      /\b(?:not|instead of|rather than|excluding|without)\s*$/i.test(prefix.slice(0, subject.index))
-    )
-      return false;
-    // Read the entire gap up to the comparison verb. No wildcard here:
-    // a new subject or an intervening main verb changes who did the work.
-    const gap = prefix.slice(subject.index + subject[0].length).trim();
-    if (!gap || modifier(gap)) return true;
-    const words = gap
       .replace(
-        /\b(?:used (?:a |the )?baseline to|by (?:myself|yourself|herself)|on (?:my|your|her) own)\b/gi,
+        /\b(?:(?:by )?(?:myself|yourself|herself)|on (?:my|your|her) own|(?:working )?(?:alone|independently)|without (?:help|assistance)|in (?:fact|person)|(?:in|during) the (?:study|experiment|trial))\b/gi,
         ' ',
       )
-      .trim();
-    return (
-      !words ||
-      words
-        .split(/\s+/)
-        .every(
-          (word) => /^(?:did|does|not|never|has|have|had|also|both)$/i.test(word) || modifier(word),
-        )
-    );
+      .replace(/\b(?:in|during) [A-Z][a-z]+\b/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trimEnd();
+    const before = (prefix.slice(0, end) + gap).trim();
+    const excluded =
+      !subject ||
+      /\b(?:not|instead of|rather than|excluding|without)\s*$/i.test(
+        prefix.slice(0, subject.index),
+      );
+    // Keep the full prefix for checking negation and method descriptions.
+    // Require every remaining word to fit the verb phrase. An intervening
+    // subject or main verb cannot be treated as an intensifier.
+    const rest = gap.replace(/\bused (?:a |the )?baseline to$/i, '').trim();
+    const active =
+      !excluded &&
+      (!rest ||
+        rest
+          .split(' ')
+          .every(
+            (word) =>
+              /^(?:did|does|not|never|has|have|had|also|both|indeed)$/i.test(word) ||
+              /^[a-z]+ly$/.test(word),
+          ));
+    return { before, active };
   }
 
   // A passive agent must end at a phrase boundary. A possessive like
@@ -322,14 +311,14 @@ function grade(s, r, rubric) {
     /\bby (?:Rae(?: Lin)?|her|you|me)(?: (?:herself|yourself|myself|personally))?(?=\s*(?:[.,;!?)]|$)| (?:in|for|during|on|as|with|using|against|to)\b)/i;
 
   function comparisonClaim(line, action, carriesSubject) {
-    const before = attributionPrefix(line.slice(0, action.index));
+    const { before, active: credited } = attribution(line.slice(0, action.index));
     const after = line.slice(action.index + action[0].length);
     const passive = passiveAgent.test(after);
     const method =
       /\b(?:Rae(?: Lin)?'s|her|my|your) (?:December )?(?:work|method|approach|contribution) (?:involves?|involved|consists? of|was to|is to|was|is)\s*$/i.test(
         before,
       );
-    const active = hasActiveSubject(before) || method || (carriesSubject && !before.trim());
+    const active = credited || method || (carriesSubject && !before.trim());
     if (/\bno (?:baseline )?(?:comparison|pairing|matching)\b/i.test(line)) return -1;
     if (!active && !passive && !author.test(before)) return 0;
     // A denial can refer back to the method by pronoun. Ignore denials
@@ -371,7 +360,8 @@ function grade(s, r, rubric) {
   function methodIn(text) {
     let claim = 0,
       carriesSubject = false;
-    for (const line of statements(text)) {
+    // Preserve parentheticals between an auxiliary and the action.
+    for (const line of statements(text, false)) {
       if (!line.endsWith('?') && !tentative(line)) {
         // A method name can appear before the verb that explains it.
         for (const action of line.matchAll(compare)) {
